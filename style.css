@@ -58,10 +58,27 @@ body {
 }
 
 .logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+}
+
+.logo img {
+  display: block;
+  height: 36px;
+  width: auto;
+}
+
+.logo-name {
   color: var(--color-black);
   font-size: 20px;
-  font-weight: bold;
-  text-decoration: none;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.logo-dot {
+  color: #0099ff;
 }
 
 .nav-links {
@@ -734,6 +751,10 @@ body {
 }
 
 @media screen and (max-width: 768px) {
+
+  .logo-name {
+    display: none;
+  }
 
   .dashboard-status {
     max-width: 100%;
