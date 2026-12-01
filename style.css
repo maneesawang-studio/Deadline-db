@@ -533,6 +533,7 @@ body {
   border-radius: 24px;
   color: var(--text-header-color);
   background: var(--color-white);
+  overflow-x: hidden;
   overflow-y: auto;
 }
 
