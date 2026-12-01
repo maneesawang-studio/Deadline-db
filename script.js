@@ -362,6 +362,13 @@ document.querySelector("#sort-tasks").addEventListener("click", () => {
   renderTasks();
 });
 
+document.addEventListener("click", (event) => {
+  const clickedMenu = event.target.closest(".task-menu");
+  document.querySelectorAll(".task-menu[open]").forEach((menu) => {
+    if (menu !== clickedMenu) menu.removeAttribute("open");
+  });
+});
+
 taskList.addEventListener("click", async (event) => {
   const button = event.target.closest("[data-action]");
   if (!button) return;
