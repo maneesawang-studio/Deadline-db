@@ -35,10 +35,11 @@
             <h1 data-i18n="settings_heading">Settings</h1>
         </header>
 
-        <section class="settings-section settings-account-section" id="settings-account" aria-labelledby="settings-account-label" hidden>
+        <section class="settings-section settings-account-section" aria-labelledby="settings-account-label">
             <div class="settings-account-content">
                 <h2 class="settings-account-label" id="settings-account-label" data-i18n="account">Account</h2>
-                <p class="settings-account-email" id="settings-account-email"></p>
+                <p class="settings-account-email" id="settings-account-email" hidden></p>
+                <a class="settings-account-signin" id="settings-account-signin" href="index.html" data-i18n="auth_open">Sign in / Sign up</a>
             </div>
         </section>
 
@@ -98,7 +99,7 @@
             </a>
         </section>
 
-        <button class="settings-signout" id="settings-signout" type="button" data-i18n="sign_out">Sign out</button>
+        <button class="settings-signout" id="settings-signout" type="button" data-i18n="sign_out" hidden>Sign out</button>
     </main>
 
     <p class="settings-feedback" id="settings-feedback" role="status" aria-atomic="true" hidden></p>

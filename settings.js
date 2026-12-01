@@ -2,8 +2,8 @@ const i18n = window.DeadlineI18n;
 const signOutButton = document.querySelector("#settings-signout");
 const signOutDialog = document.querySelector("#signout-confirmation-dialog");
 const signOutMessage = document.querySelector("#signout-confirmation-message");
-const accountSection = document.querySelector("#settings-account");
 const accountEmail = document.querySelector("#settings-account-email");
+const accountSignIn = document.querySelector("#settings-account-signin");
 const menuButton = document.querySelector("#settings-menu-button");
 const languageButton = document.querySelector("#settings-language");
 const languageDialog = document.querySelector("#language-dialog");
@@ -92,7 +92,9 @@ async function loadLanguagePreference() {
     if (currentUser?.language) i18n.setLanguage(currentUser.language);
     if (currentUser?.email) {
       accountEmail.textContent = currentUser.email;
-      accountSection.hidden = false;
+      accountEmail.hidden = false;
+      accountSignIn.hidden = true;
+      signOutButton.hidden = false;
     }
   } catch (error) {
     showFeedback(
