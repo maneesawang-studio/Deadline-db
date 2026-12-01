@@ -19,12 +19,16 @@
             <ul class="nav-links">
                 <span id="auth-email" class="auth-email"></span>
                 <button class="auth-btn" id="auth-open" type="button">Sign in / Sign up</button>
-                <button class="auth-btn" id="auth-logout" type="button" hidden>Logout</button>
-                <button class="hamburger-btn" aria-label="Menu">
-                <span></span>
-                <span></span>
-                <span></span>
-                </button>
+                <li class="nav-menu-control">
+                    <button class="hamburger-btn" id="nav-menu-button" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-menu-dropdown">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                    <div class="nav-menu-dropdown" id="nav-menu-dropdown" hidden>
+                        <button class="auth-btn" id="auth-logout" type="button" hidden>Logout</button>
+                    </div>
+                </li>
             </ul>
         </div>
     </nav>

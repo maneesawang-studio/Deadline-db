@@ -7,6 +7,8 @@ const authEmail = document.querySelector("#auth-email");
 const authOpen = document.querySelector("#auth-open");
 const authLogout = document.querySelector("#auth-logout");
 const guestNotice = document.querySelector("#guest-notice");
+const navMenuButton = document.querySelector("#nav-menu-button");
+const navMenuDropdown = document.querySelector("#nav-menu-dropdown");
 
 let tasks = [];
 let selectedStatus = "in_progress";
@@ -143,16 +145,19 @@ function renderTask(task) {
   actions.append(summary, menu);
   header.append(tagStack, actions);
 
+  const textGroup = document.createElement("div");
+  textGroup.className = "task-text-group";
   const title = document.createElement("h4");
   title.className = "task-title";
   title.textContent = task.title;
-  content.append(header, title);
+  textGroup.append(title);
   if (task.description) {
     const description = document.createElement("p");
     description.className = "task-subtitle";
     description.textContent = task.description;
-    content.append(description);
+    textGroup.append(description);
   }
+  content.append(header, textGroup);
 
   if (task.subtasks.length > 0) {
     const progress = document.createElement("section");
@@ -163,16 +168,16 @@ function renderTask(task) {
     const subtaskList = document.createElement("div");
     subtaskList.className = "task-progress-list";
     for (const subtask of task.subtasks) {
-      const label = document.createElement("label");
-      label.className = "sub-progress-item";
+      const row = document.createElement("div");
+      row.className = "sub-progress-item";
       const checkbox = document.createElement("input");
       checkbox.type = "checkbox";
       checkbox.checked = subtask.completed;
       checkbox.dataset.subtaskId = subtask.id;
       const text = document.createElement("span");
       text.textContent = subtask.title;
-      label.append(checkbox, text);
-      subtaskList.append(label);
+      row.append(checkbox, text);
+      subtaskList.append(row);
     }
     progress.append(heading, subtaskList);
     content.append(progress);
@@ -504,6 +509,18 @@ async function loadSession() {
 
 authOpen.addEventListener("click", () => {
   window.location.href = "index.html";
+});
+
+navMenuButton.addEventListener("click", () => {
+  const isOpen = !navMenuDropdown.hidden;
+  navMenuDropdown.hidden = isOpen;
+  navMenuButton.setAttribute("aria-expanded", String(!isOpen));
+});
+
+document.addEventListener("click", (event) => {
+  if (event.target.closest(".nav-menu-control")) return;
+  navMenuDropdown.hidden = true;
+  navMenuButton.setAttribute("aria-expanded", "false");
 });
 
 authLogout.addEventListener("click", async () => {

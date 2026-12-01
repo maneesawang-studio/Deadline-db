@@ -102,6 +102,34 @@ body.dialog-open {
   align-items: center;
 }
 
+.nav-menu-control {
+  position: relative;
+  list-style: none;
+}
+
+.nav-menu-dropdown {
+  position: absolute;
+  z-index: 300;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 150px;
+  padding: 8px;
+  border-radius: 16px;
+  background: var(--color-white);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+}
+
+.nav-menu-dropdown .auth-btn {
+  width: 100%;
+  background: transparent;
+  color: var(--color-black);
+  text-align: left;
+}
+
+.nav-menu-dropdown .auth-btn:hover {
+  background: #f2f2f6;
+}
+
 .auth-email {
   color: var(--text-subheader-color);
   font-size: 13px;
@@ -499,6 +527,14 @@ body.dialog-open {
   margin-bottom: 2px;
 }
 
+.task-text-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  margin-bottom: 12px;
+}
+
 .task-subtitle {
   font-size: 14px;
   color: var(--text-subheader-color);
@@ -788,7 +824,7 @@ body.dialog-open {
   gap: 8px;
   font-size: 14px;
   color: var(--text-subheader-color);
-  cursor: pointer;
+  cursor: default;
 }
 
 .sub-progress-item input[type="checkbox"] {
@@ -893,6 +929,11 @@ body.dialog-open {
 
   .logo-name {
     display: none;
+  }
+
+  .days-badge {
+    width: 66px;
+    height: 66px;
   }
 
   input,
