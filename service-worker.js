@@ -1,4 +1,4 @@
-const CACHE_NAME = "deadline-shell-v2";
+const CACHE_NAME = "deadline-shell-v3";
 const APP_SHELL = [
   "/",
   "/index.html",
