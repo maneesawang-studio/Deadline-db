@@ -100,14 +100,14 @@ export function validateTask(input) {
   };
 }
 
-export async function getTask(db, id) {
+export async function getTask(db, id, userId) {
   const task = await db
     .prepare(
       `SELECT id, title, description, category, due_date AS dueDate,
               follow_up_date AS followUpDate, status, created_at AS createdAt
-       FROM tasks WHERE id = ?`,
+       FROM tasks WHERE id = ? AND user_id = ?`,
     )
-    .bind(id)
+    .bind(id, userId)
     .first();
   if (!task) return null;
 
@@ -126,13 +126,14 @@ export async function getTask(db, id) {
   return task;
 }
 
-export async function getTasks(db) {
+export async function getTasks(db, userId) {
   const { results: tasks = [] } = await db
     .prepare(
       `SELECT id, title, description, category, due_date AS dueDate,
               follow_up_date AS followUpDate, status, created_at AS createdAt
-       FROM tasks ORDER BY created_at DESC, rowid DESC`,
+       FROM tasks WHERE user_id = ? ORDER BY created_at DESC, rowid DESC`,
     )
+    .bind(userId)
     .all();
   if (tasks.length === 0) return tasks;
 

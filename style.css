@@ -68,6 +68,23 @@ body {
   list-style: none;
   display: flex;
   gap: 16px;
+  align-items: center;
+}
+
+.auth-email {
+  color: var(--text-subheader-color);
+  font-size: 13px;
+}
+
+.auth-btn {
+  min-height: 36px;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 50px;
+  background: var(--color-blue);
+  color: #fff;
+  font-size: 13px;
+  cursor: pointer;
 }
 
 .hamburger-btn {
@@ -470,7 +487,8 @@ body {
   color: var(--text-subheader-color);
 }
 
-.task-dialog {
+.task-dialog,
+.auth-dialog {
   width: min(440px, calc(100% - 32px));
   margin: auto;
   padding: 20px;
@@ -478,26 +496,46 @@ body {
   border-radius: 12px;
 }
 
-.task-dialog::backdrop {
+.task-dialog::backdrop,
+.auth-dialog::backdrop {
   background: rgba(0, 0, 0, 0.35);
 }
 
 .task-dialog form,
-.task-dialog label {
+.task-dialog label,
+.auth-dialog form,
+.auth-dialog label {
   display: grid;
   gap: 8px;
 }
 
-.task-dialog form {
+.task-dialog form,
+.auth-dialog form {
   gap: 12px;
 }
 
 .task-dialog input,
 .task-dialog textarea,
 .task-dialog select,
-.task-dialog button {
+.task-dialog button,
+.auth-dialog input,
+.auth-dialog button {
   padding: 8px;
   font: inherit;
+}
+
+.auth-feedback {
+  min-height: 18px;
+  color: var(--color-red);
+  font-size: 13px;
+}
+
+.auth-switch {
+  border: none;
+  background: transparent;
+  color: var(--color-blue);
+  cursor: pointer;
+  text-align: left;
 }
 
 .task-dialog-actions {
