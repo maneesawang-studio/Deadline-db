@@ -852,7 +852,7 @@ body {
     width: calc(100% - 16px);
     max-width: none;
     max-height: calc(100dvh - 16px);
-    margin: 8px auto;
+    margin: auto;
     padding: 12px;
     border-radius: 20px;
   }
