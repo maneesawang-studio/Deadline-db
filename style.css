@@ -1,5 +1,5 @@
 :root {
-  --main-font: 'Inter', sans-serif;
+  --main-font: "Inter", "Noto Sans Thai", sans-serif;
 
   --color-black: #000000;
   --color-white: #ffffff;
@@ -19,6 +19,12 @@
   --not-active-color: #888888;
 
   --box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+}
+
+@supports (-webkit-touch-callout: none) {
+  :root {
+    --main-font: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  }
 }
 
 
@@ -1097,9 +1103,8 @@ body.dialog-open {
 }
 
 .task-dialog-actions button[type="submit"] {
-  border-color: var(--color-light-gray);
-  background: var(--color-white);
-  color: var(--color-gray);
+  background: var(--color-blue);
+  color: var(--color-white);
 }
 
 .task-dialog-actions button.danger-button {
