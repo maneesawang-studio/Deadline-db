@@ -472,7 +472,8 @@ body.dialog-open {
 
 .task-tags {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  flex-direction: row;
   gap: 8px;
   min-width: 0;
 }
@@ -480,6 +481,7 @@ body.dialog-open {
 .task-tag {
   display: inline-flex;
   align-items: center;
+  flex: 0 0 auto;
   background-color: #f2f2f6;
   color: #323232;
   font-size: 12px;
