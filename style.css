@@ -624,6 +624,10 @@ body.dialog-open {
   min-height: 44px;
 }
 
+#task-category-input {
+  min-height: 44px;
+}
+
 .task-dialog input[type="date"] {
   display: block;
   width: 100%;
