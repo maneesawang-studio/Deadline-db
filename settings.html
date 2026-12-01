@@ -52,7 +52,7 @@
                     <polyline points="9 18 15 12 9 6"></polyline>
                 </svg>
             </a>
-            <button class="settings-row settings-language-row" type="button" id="settings-language">
+            <button class="settings-row settings-language-row" type="button" id="settings-language" aria-haspopup="dialog" aria-controls="language-dialog">
                 <span class="settings-row-icon" aria-hidden="true">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M4 5h7M7.5 3v2M10 5c-.5 4-2 7-6 9M5 9c1.5 2 3 3.5 5 4.5M14 21l4-10 4 10M15.5 17h5"></path>
@@ -132,9 +132,9 @@
 
     <p class="settings-feedback" id="settings-feedback" role="status" hidden></p>
 
-    <dialog class="task-dialog" id="language-dialog">
+    <dialog class="task-dialog" id="language-dialog" aria-labelledby="language-dialog-title">
         <form id="language-form">
-            <h2 data-i18n="language_dialog_title">Choose language</h2>
+            <h2 id="language-dialog-title" data-i18n="language_dialog_title">Choose language</h2>
             <label>
                 <span data-i18n="language">Language</span>
                 <select id="language-select" name="language">
