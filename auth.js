@@ -55,6 +55,11 @@ document.querySelectorAll("[data-auth-mode]").forEach((button) => {
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
+  if (window.location.protocol === "file:") {
+    feedback.textContent = i18n.t("serve_app_to_sign_in");
+    return;
+  }
+
   const email = document.querySelector("#auth-page-email").value;
   const secret = password.value;
   if (authMode === "register" && secret !== confirmPassword.value) {
