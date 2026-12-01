@@ -1,5 +1,6 @@
 let authMode = "login";
 
+const i18n = window.DeadlineI18n;
 const form = document.querySelector("#auth-page-form");
 const feedback = document.querySelector("#auth-page-feedback");
 const password = document.querySelector("#auth-page-password");
@@ -40,11 +41,11 @@ document.querySelectorAll("[data-auth-mode]").forEach((button) => {
     });
     const isRegister = authMode === "register";
     document.querySelector("#auth-page-title").textContent = isRegister
-      ? "Create account"
-      : "Sign in";
+      ? i18n.t("auth_create_account")
+      : i18n.t("auth_sign_in");
     document.querySelector("#auth-page-submit").textContent = isRegister
-      ? "Sign up"
-      : "Sign in";
+      ? i18n.t("auth_sign_up")
+      : i18n.t("auth_sign_in");
     password.autocomplete = isRegister ? "new-password" : "current-password";
     confirmLabel.hidden = !isRegister;
     confirmPassword.required = isRegister;
@@ -57,14 +58,14 @@ form.addEventListener("submit", async (event) => {
   const email = document.querySelector("#auth-page-email").value;
   const secret = password.value;
   if (authMode === "register" && secret !== confirmPassword.value) {
-    feedback.textContent = "Passwords do not match.";
+    feedback.textContent = i18n.t("auth_password_mismatch");
     confirmPassword.focus();
     return;
   }
   const endpoint = authMode === "register"
     ? "/api/auth/register"
     : "/api/auth/login";
-  feedback.textContent = "Please wait…";
+  feedback.textContent = i18n.t("auth_waiting");
   try {
     await request(endpoint, {
       method: "POST",
@@ -76,7 +77,9 @@ form.addEventListener("submit", async (event) => {
     });
     window.location.replace("dashboard.html");
   } catch (error) {
-    feedback.textContent = error instanceof Error ? error.message : "Authentication failed.";
+    feedback.textContent = error instanceof Error
+      ? i18n.error(error.message)
+      : i18n.t("auth_failed");
   }
 });
 

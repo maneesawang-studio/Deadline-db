@@ -912,6 +912,15 @@ body.dialog-open {
   font-weight: 600;
 }
 
+.settings-feedback {
+  max-width: 420px;
+  margin: 12px auto;
+  padding: 0 16px;
+  color: var(--text-subheader-color);
+  font-size: 13px;
+  text-align: center;
+}
+
 .auth-preview-link {
   color: var(--color-blue);
   font-size: 14px;

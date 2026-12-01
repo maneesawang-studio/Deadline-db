@@ -55,7 +55,7 @@ export async function getCurrentUser(db, request) {
 
   const session = await db
     .prepare(
-      `SELECT u.id, u.email
+      `SELECT u.id, u.email, u.preferred_language AS language
        FROM sessions s
        JOIN users u ON u.id = s.user_id
        WHERE s.id = ? AND s.expires_at > ?`,

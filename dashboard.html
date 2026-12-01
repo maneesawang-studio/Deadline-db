@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Deadline - Dashboard</title>
+    <title data-i18n="dashboard_page_title">Deadline - Dashboard</title>
     <meta name="robots" content="noindex, nofollow">
     <meta name="theme-color" content="#ffffff">
     <link rel="manifest" href="/manifest.webmanifest">
@@ -25,48 +25,48 @@
                 <span id="auth-email" class="auth-email"></span>
                 <button class="auth-btn" id="auth-open" type="button">Sign in / Sign up</button>
                 <li class="nav-menu-control">
-                    <button class="hamburger-btn" id="nav-menu-button" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-menu-dropdown">
+                    <button class="hamburger-btn" id="nav-menu-button" type="button" aria-label="Menu" data-i18n-aria-label="menu" aria-expanded="false" aria-controls="nav-menu-dropdown">
                         <span></span>
                         <span></span>
                         <span></span>
                     </button>
                     <div class="nav-menu-dropdown" id="nav-menu-dropdown" hidden>
-                        <a class="nav-menu-item" href="settings.html">Settings</a>
-                        <a class="nav-menu-item" href="settings.html#privacy">Privacy</a>
-                        <button class="auth-btn" id="auth-logout" type="button" hidden>Logout</button>
+                        <a class="nav-menu-item" href="settings.html" data-i18n="settings">Settings</a>
+                        <a class="nav-menu-item" href="settings.html#privacy" data-i18n="privacy">Privacy</a>
+                        <button class="auth-btn" id="auth-logout" type="button" data-i18n="logout" hidden>Logout</button>
                     </div>
                 </li>
             </ul>
         </div>
     </nav>
     <p class="guest-notice" id="guest-notice" hidden>
-        Preview mode — changes are temporary. Sign in or sign up to save your tasks.
+        <span data-i18n="guest_notice">Preview mode — changes are temporary. Sign in or sign up to save your tasks.</span>
     </p>
     <main class="container">
     <!-- กล่องที่ 2 -->
     <div class="header-top">
         <div class="dashboard-status">
         <div class="dashboard-status-item">
-            <h3>In progress</h3>
+            <h3 data-i18n="in_progress">In progress</h3>
             <p id="status-in-progress">0</p>
         </div>
         <div class="dashboard-status-item">
-            <h3>(≤ 3 days)</h3>
+            <h3 data-i18n="due_in_three_days">(≤ 3 days)</h3>
             <p id="status-due-soon">0</p>
         </div>
         <div class="dashboard-status-item">
-            <h3>Finish</h3>
+            <h3 data-i18n="finished">Finish</h3>
             <p id="status-finished">0</p>
         </div>
         </div>
-        <button class="btn-add" id="add-task" type="button">+ Add</button>
+        <button class="btn-add" id="add-task" type="button" data-i18n="add_task">+ Add</button>
     </div>
     <!-- กล่องที่ 3: แถบสลับสถานะและช่องค้นหา -->
     <div class="filter-bar">
         <!-- ฝั่งซ้าย: ปุ่มสลับสถานะ -->
         <div class="status-tabs">
-            <button class="tab-btn active" type="button" data-status="in_progress">In progress</button>
-            <button class="tab-btn" type="button" data-status="completed">Finish</button>
+            <button class="tab-btn active" type="button" data-status="in_progress" data-i18n="in_progress">In progress</button>
+            <button class="tab-btn" type="button" data-status="completed" data-i18n="finished">Finish</button>
         </div>
 
         <!-- ฝั่งขวา: ช่องค้นหา + ปุ่มเรียงลำดับ -->
@@ -76,10 +76,10 @@
                 <circle cx="11" cy="11" r="8"></circle>
                 <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
             </svg>
-            <input id="task-search" type="search" placeholder="Search for a schedule">
+            <input id="task-search" type="search" placeholder="Search for a schedule" data-i18n-placeholder="search_tasks">
             </div>
             
-            <button class="sort-btn" id="sort-tasks" type="button" aria-label="Sort by deadline">
+            <button class="sort-btn" id="sort-tasks" type="button" aria-label="Sort by deadline" data-i18n-aria-label="sort_by_deadline">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#888888" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <!-- ลูกศรชี้ลง (ซ้าย) -->
                     <path d="M7 4v16"></path>
@@ -93,11 +93,11 @@
     </div>
     <!-- กล่องที่ 4: แถบปุ่มหมวดหมู่ -->
         <div class="category-tags">
-        <button class="tag-btn active" type="button" data-category="all">All</button>
-        <button class="tag-btn" type="button" data-category="due-soon">≤ 3 days</button>
-        <button class="tag-btn" type="button" data-category="Jobs">Jobs</button>
-        <button class="tag-btn" type="button" data-category="Study">Study</button>
-        <button class="tag-btn" type="button" data-category="Finance">Finance</button>
+        <button class="tag-btn active" type="button" data-category="all" data-i18n="category_all">All</button>
+        <button class="tag-btn" type="button" data-category="due-soon" data-i18n="category_due_soon">≤ 3 days</button>
+        <button class="tag-btn" type="button" data-category="Jobs" data-i18n="category_jobs">Jobs</button>
+        <button class="tag-btn" type="button" data-category="Study" data-i18n="category_study">Study</button>
+        <button class="tag-btn" type="button" data-category="Finance" data-i18n="category_finance">Finance</button>
     </div>
     <!-- กล่องที่ 5: รายการงานทั้งหมด -->
     <div class="task-list" id="task-list" aria-live="polite"></div>
@@ -106,43 +106,44 @@
 
     <dialog class="task-dialog" id="task-dialog">
         <form id="task-form">
-            <h2 id="task-dialog-title">Add task</h2>
+            <h2 id="task-dialog-title" data-i18n="task_add">Add task</h2>
             <input id="task-id" type="hidden">
             <label>
-                Title
+                <span data-i18n="task_title">Title</span>
                 <input id="task-title-input" name="title" maxlength="200" required>
             </label>
             <label>
-                Description
+                <span data-i18n="task_description">Description</span>
                 <textarea id="task-description-input" name="description" rows="2"></textarea>
             </label>
             <label>
-                Category
+                <span data-i18n="task_category">Category</span>
                 <select id="task-category-input" name="category">
-                    <option>Personal</option>
-                    <option>Jobs</option>
-                    <option>Study</option>
-                    <option>Finance</option>
+                    <option value="Personal" data-i18n="category_personal">Personal</option>
+                    <option value="Jobs" data-i18n="category_jobs">Jobs</option>
+                    <option value="Study" data-i18n="category_study">Study</option>
+                    <option value="Finance" data-i18n="category_finance">Finance</option>
                 </select>
             </label>
             <label>
-                Deadline
+                <span data-i18n="task_deadline">Deadline</span>
                 <input id="task-due-date-input" name="dueDate" type="date">
             </label>
             <label>
-                Follow-up
+                <span data-i18n="task_follow_up">Follow-up</span>
                 <input id="task-follow-up-input" name="followUpDate" type="date">
             </label>
             <label>
-                Sub progress (one item per line)
+                <span data-i18n="task_subtasks">Sub progress (one item per line)</span>
                 <textarea id="task-subtasks-input" name="subtasks" rows="4"></textarea>
             </label>
             <div class="task-dialog-actions">
-                <button type="button" id="cancel-task">Cancel</button>
-                <button type="submit">Save</button>
+                <button type="button" id="cancel-task" data-i18n="cancel">Cancel</button>
+                <button type="submit" data-i18n="save">Save</button>
             </div>
         </form>
     </dialog>
+    <script src="i18n.js" defer></script>
     <script src="script.js" defer></script>
     <script src="pwa.js" defer></script>
 </body>

@@ -9,12 +9,20 @@ const authLogout = document.querySelector("#auth-logout");
 const guestNotice = document.querySelector("#guest-notice");
 const navMenuButton = document.querySelector("#nav-menu-button");
 const navMenuDropdown = document.querySelector("#nav-menu-dropdown");
+const i18n = window.DeadlineI18n;
 
 let tasks = [];
 let selectedStatus = "in_progress";
 let selectedCategory = "all";
 let sortAscending = true;
 let currentUser = null;
+
+const categoryTranslationKeys = {
+  Personal: "category_personal",
+  Jobs: "category_jobs",
+  Study: "category_study",
+  Finance: "category_finance",
+};
 
 const previewTasks = [
   {
@@ -52,7 +60,9 @@ function showFeedback(message = "") {
 }
 
 function showFailure(error) {
-  showFeedback(error instanceof Error ? error.message : "Something went wrong.");
+  showFeedback(
+    error instanceof Error ? i18n.error(error.message) : i18n.t("something_went_wrong"),
+  );
 }
 
 function daysUntil(date) {
@@ -65,11 +75,16 @@ function daysUntil(date) {
 
 function formatDate(date) {
   if (!date) return "";
-  return new Date(`${date}T00:00:00`).toLocaleDateString(undefined, {
+  return new Date(`${date}T00:00:00`).toLocaleDateString(i18n.getLocale(), {
     year: "numeric",
     month: "short",
     day: "numeric",
   });
+}
+
+function categoryLabel(category) {
+  const translationKey = categoryTranslationKeys[category];
+  return translationKey ? i18n.t(translationKey) : category;
 }
 
 function createTag(text) {
@@ -107,7 +122,7 @@ function renderTask(task) {
   daysNumber.textContent = remaining === null ? "—" : String(Math.max(remaining, 0));
   const daysLabel = document.createElement("span");
   daysLabel.className = "days-text";
-  daysLabel.textContent = remaining === null ? "No deadline" : "Days left";
+  daysLabel.textContent = remaining === null ? i18n.t("no_deadline") : i18n.t("days_left");
   badge.append(daysNumber, daysLabel);
 
   const content = document.createElement("div");
@@ -118,28 +133,32 @@ function renderTask(task) {
   tagStack.className = "task-tag-stack";
   const tags = document.createElement("div");
   tags.className = "task-tags";
-  if (task.dueDate) tags.append(createTag(`Deadline ${formatDate(task.dueDate)}`));
-  tags.append(createTag(task.category));
+  if (task.dueDate) {
+    tags.append(createTag(`${i18n.t("deadline_label")} ${formatDate(task.dueDate)}`));
+  }
+  tags.append(createTag(categoryLabel(task.category)));
   tagStack.append(tags);
   if (task.followUpDate) {
-    tagStack.append(createTag(`Follow-up ${formatDate(task.followUpDate)}`));
+    tagStack.append(
+      createTag(`${i18n.t("follow_up_label")} ${formatDate(task.followUpDate)}`),
+    );
   }
 
   const actions = document.createElement("details");
   actions.className = "task-menu";
   const summary = document.createElement("summary");
   summary.className = "more-btn";
-  summary.setAttribute("aria-label", "Task options");
+  summary.setAttribute("aria-label", i18n.t("task_options"));
   summary.innerHTML =
     '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2"></circle><circle cx="12" cy="12" r="2"></circle><circle cx="12" cy="19" r="2"></circle></svg>';
   const menu = document.createElement("div");
   menu.className = "task-menu-items";
   menu.append(
-    createActionButton("edit", "Edit"),
-    createActionButton("delete", "Delete"),
+    createActionButton("edit", i18n.t("edit")),
+    createActionButton("delete", i18n.t("delete")),
     createActionButton(
       "toggle-status",
-      task.status === "completed" ? "Reopen" : "Mark complete",
+      task.status === "completed" ? i18n.t("reopen") : i18n.t("mark_complete"),
     ),
   );
   actions.append(summary, menu);
@@ -164,7 +183,7 @@ function renderTask(task) {
     progress.className = "task-progress";
     const heading = document.createElement("h5");
     heading.className = "task-progress-title";
-    heading.textContent = "Sub progress";
+    heading.textContent = i18n.t("sub_progress");
     const subtaskList = document.createElement("div");
     subtaskList.className = "task-progress-list";
     for (const subtask of task.subtasks) {
@@ -202,7 +221,7 @@ function updateStatusCounts() {
 }
 
 function visibleTasks() {
-  const query = taskSearch.value.trim().toLocaleLowerCase();
+  const query = taskSearch.value.trim().toLocaleLowerCase(i18n.getLocale());
   return tasks
     .filter((task) => task.status === selectedStatus)
     .filter((task) => {
@@ -214,8 +233,8 @@ function visibleTasks() {
       return task.category === selectedCategory;
     })
     .filter((task) =>
-      `${task.title} ${task.description} ${task.category}`
-        .toLocaleLowerCase()
+      `${task.title} ${task.description} ${task.category} ${categoryLabel(task.category)}`
+        .toLocaleLowerCase(i18n.getLocale())
         .includes(query),
     )
     .sort((a, b) => {
@@ -234,14 +253,14 @@ function renderTasks() {
   if (shownTasks.length === 0) {
     const empty = document.createElement("p");
     empty.className = "task-empty";
-    empty.textContent = "No tasks found.";
+    empty.textContent = i18n.t("no_tasks_found");
     taskList.append(empty);
   }
   updateStatusCounts();
 }
 
 async function loadTasks() {
-  showFeedback("Loading tasks…");
+  showFeedback(i18n.t("loading_tasks"));
   const result = await request("/api/tasks");
   tasks = result.tasks;
   renderTasks();
@@ -251,8 +270,8 @@ async function loadTasks() {
 function openTaskDialog(task) {
   taskForm.reset();
   document.querySelector("#task-dialog-title").textContent = task
-    ? "Edit task"
-    : "Add task";
+    ? i18n.t("task_edit")
+    : i18n.t("task_add");
   document.querySelector("#task-id").value = task?.id ?? "";
   document.querySelector("#task-title-input").value = task?.title ?? "";
   document.querySelector("#task-description-input").value = task?.description ?? "";
@@ -334,7 +353,7 @@ taskForm.addEventListener("submit", async (event) => {
     }
     taskDialog.close();
     renderTasks();
-    showFeedback("Preview mode: changes are temporary and are not saved.");
+    showFeedback(i18n.t("preview_unsaved"));
     return;
   }
 
@@ -350,7 +369,7 @@ taskForm.addEventListener("submit", async (event) => {
     }
     taskDialog.close();
     renderTasks();
-    showFeedback("Task saved.");
+    showFeedback(i18n.t("task_saved"));
   } catch (error) {
     showFailure(error);
   }
@@ -401,18 +420,18 @@ taskList.addEventListener("click", async (event) => {
     return;
   }
   if (button.dataset.action === "delete") {
-    if (!window.confirm(`Delete "${task.title}"?`)) return;
+    if (!window.confirm(i18n.t("task_delete_confirmation", { title: task.title }))) return;
     if (!currentUser) {
       tasks = tasks.filter((entry) => entry.id !== task.id);
       renderTasks();
-      showFeedback("Preview mode: changes are temporary and are not saved.");
+      showFeedback(i18n.t("preview_unsaved"));
       return;
     }
     try {
       await request(`/api/tasks/${encodeURIComponent(task.id)}`, { method: "DELETE" });
       tasks = tasks.filter((entry) => entry.id !== task.id);
       renderTasks();
-      showFeedback("Task deleted.");
+      showFeedback(i18n.t("task_deleted"));
     } catch (error) {
       showFailure(error);
     }
@@ -429,7 +448,7 @@ taskList.addEventListener("click", async (event) => {
           : entry,
       );
       renderTasks();
-      showFeedback("Preview mode: changes are temporary and are not saved.");
+      showFeedback(i18n.t("preview_unsaved"));
       return;
     }
     try {
@@ -442,7 +461,7 @@ taskList.addEventListener("click", async (event) => {
       });
       tasks = tasks.map((entry) => (entry.id === task.id ? result.task : entry));
       renderTasks();
-      showFeedback("Task status updated.");
+      showFeedback(i18n.t("task_status_updated"));
     } catch (error) {
       showFailure(error);
     }
@@ -467,7 +486,7 @@ taskList.addEventListener("change", async (event) => {
   if (!currentUser) {
     tasks = tasks.map((entry) => (entry.id === task.id ? updated : entry));
     renderTasks();
-    showFeedback("Preview mode: changes are temporary and are not saved.");
+    showFeedback(i18n.t("preview_unsaved"));
     return;
   }
   try {
@@ -477,7 +496,7 @@ taskList.addEventListener("change", async (event) => {
     });
     tasks = tasks.map((entry) => (entry.id === task.id ? result.task : entry));
     renderTasks();
-    showFeedback("Sub progress updated.");
+    showFeedback(i18n.t("sub_progress_updated"));
   } catch (error) {
     checkbox.checked = !checkbox.checked;
     showFailure(error);
@@ -488,6 +507,7 @@ async function loadSession() {
   try {
     const result = await request("/api/auth/me");
     currentUser = result.user;
+    if (currentUser?.language) i18n.setLanguage(currentUser.language);
   } catch {
     currentUser = null;
   }
@@ -503,7 +523,7 @@ async function loadSession() {
       subtasks: task.subtasks.map((subtask) => ({ ...subtask })),
     }));
     renderTasks();
-    showFeedback("Preview mode: changes are temporary and are not saved.");
+    showFeedback(i18n.t("preview_unsaved"));
   }
 }
 
@@ -534,3 +554,10 @@ authLogout.addEventListener("click", async () => {
 });
 
 loadSession();
+
+window.addEventListener("app-language-change", () => {
+  document.querySelector("#task-dialog-title").textContent = document.querySelector("#task-id").value
+    ? i18n.t("task_edit")
+    : i18n.t("task_add");
+  renderTasks();
+});

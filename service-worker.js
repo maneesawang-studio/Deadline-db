@@ -8,6 +8,7 @@ const APP_SHELL = [
   "/auth.js",
   "/script.js",
   "/settings.js",
+  "/i18n.js",
   "/pwa.js",
   "/manifest.webmanifest",
   "/assets/deadline-icon-192.png",

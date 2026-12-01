@@ -5,6 +5,7 @@ if ("serviceWorker" in navigator) {
 }
 
 const installButton = document.querySelector("#install-app");
+const i18n = window.DeadlineI18n;
 let installPrompt;
 
 window.addEventListener("beforeinstallprompt", (event) => {
@@ -20,15 +21,13 @@ window.addEventListener("appinstalled", () => {
   installPrompt = null;
   if (installButton) {
     installButton.disabled = true;
-    installButton.querySelector("span:nth-child(2)").textContent = "App installed";
+    installButton.querySelector("span:nth-child(2)").textContent = i18n.t("app_installed");
   }
 });
 
 installButton?.addEventListener("click", async () => {
   if (!installPrompt) {
-    window.alert(
-      "To install Deadline, use your browser menu and choose “Install app” or “Add to Home Screen”."
-    );
+    window.alert(i18n.t("install_instructions"));
     return;
   }
 

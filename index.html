@@ -1,25 +1,25 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Deadline - จัดการงานและติดตามกำหนดส่ง</title>
-    <meta name="description" content="Deadline แอปจัดการงานและติดตามกำหนดส่ง วางแผนงาน แบ่งงานย่อย และดูงานที่ใกล้ถึงกำหนดได้ในที่เดียว">
+    <title data-i18n="auth_page_title">Deadline - Task and deadline manager</title>
+    <meta name="description" data-i18n-content="auth_description" content="Plan tasks, break work into subtasks, and keep track of upcoming deadlines with Deadline.">
     <meta name="theme-color" content="#ffffff">
     <meta property="og:type" content="website">
-    <meta property="og:locale" content="th_TH">
+    <meta property="og:locale" data-i18n-content="og_locale" content="en_US">
     <meta property="og:site_name" content="Deadline">
-    <meta property="og:title" content="Deadline - จัดการงานและติดตามกำหนดส่ง">
-    <meta property="og:description" content="วางแผนงาน แบ่งงานย่อย และติดตามกำหนดส่งได้ในที่เดียว">
+    <meta property="og:title" data-i18n-content="auth_page_title" content="Deadline - Task and deadline manager">
+    <meta property="og:description" data-i18n-content="auth_description" content="Plan tasks, break work into subtasks, and keep track of upcoming deadlines with Deadline.">
     <meta property="og:image" content="https://deadline-dashboard.pages.dev/assets/deadline-share.png">
-    <meta property="og:image:alt" content="Deadline - จัดการงานและติดตามกำหนดส่ง">
+    <meta property="og:image:alt" data-i18n-content="auth_page_title" content="Deadline - Task and deadline manager">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Deadline - จัดการงานและติดตามกำหนดส่ง">
-    <meta name="twitter:description" content="วางแผนงาน แบ่งงานย่อย และติดตามกำหนดส่งได้ในที่เดียว">
+    <meta name="twitter:title" data-i18n-content="auth_page_title" content="Deadline - Task and deadline manager">
+    <meta name="twitter:description" data-i18n-content="auth_description" content="Plan tasks, break work into subtasks, and keep track of upcoming deadlines with Deadline.">
     <meta name="twitter:image" content="https://deadline-dashboard.pages.dev/assets/deadline-share.png">
-    <meta name="twitter:image:alt" content="Deadline - จัดการงานและติดตามกำหนดส่ง">
+    <meta name="twitter:image:alt" data-i18n-content="auth_page_title" content="Deadline - Task and deadline manager">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" type="image/png" sizes="192x192" href="/assets/deadline-icon-192.png">
     <link rel="apple-touch-icon" href="/assets/deadline-icon-192.png">
@@ -32,28 +32,29 @@
             <span class="logo-name">Deadline<span class="logo-dot">.</span></span>
         </a>
         <div class="auth-tabs" role="tablist">
-            <button class="auth-tab active" type="button" data-auth-mode="login">Sign in</button>
-            <button class="auth-tab" type="button" data-auth-mode="register">Sign up</button>
+            <button class="auth-tab active" type="button" data-auth-mode="login" data-i18n="auth_sign_in">Sign in</button>
+            <button class="auth-tab" type="button" data-auth-mode="register" data-i18n="auth_sign_up">Sign up</button>
         </div>
         <form id="auth-page-form">
-            <h1 id="auth-page-title">Sign in</h1>
+            <h1 id="auth-page-title" data-i18n="auth_sign_in">Sign in</h1>
             <label>
-                Email
+                <span data-i18n="auth_email">Email</span>
                 <input id="auth-page-email" type="email" autocomplete="email" required>
             </label>
             <label>
-                Password
+                <span data-i18n="auth_password">Password</span>
                 <input id="auth-page-password" type="password" minlength="8" maxlength="128" autocomplete="current-password" required>
             </label>
             <label id="auth-page-confirm-label" hidden>
-                Confirm password
+                <span data-i18n="auth_confirm_password">Confirm password</span>
                 <input id="auth-page-confirm-password" type="password" minlength="8" maxlength="128" autocomplete="new-password">
             </label>
             <p class="auth-feedback" id="auth-page-feedback"></p>
-            <button class="auth-submit" id="auth-page-submit" type="submit">Sign in</button>
+            <button class="auth-submit" id="auth-page-submit" type="submit" data-i18n="auth_sign_in">Sign in</button>
         </form>
-        <a class="auth-preview-link" href="dashboard.html">Preview dashboard without saving</a>
+        <a class="auth-preview-link" href="dashboard.html" data-i18n="auth_preview_dashboard">Preview dashboard without saving</a>
     </main>
+    <script src="i18n.js" defer></script>
     <script src="auth.js" defer></script>
     <script src="pwa.js" defer></script>
 </body>
