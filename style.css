@@ -887,7 +887,11 @@ body {
   input,
   textarea,
   select,
-  .search-box input {
+  .search-box input,
+  .task-dialog input,
+  .task-dialog textarea,
+  .task-dialog select,
+  .auth-card input {
     font-size: 16px;
   }
 
