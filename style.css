@@ -543,6 +543,22 @@ body {
   overflow-y: auto;
 }
 
+.task-dialog[open],
+.auth-dialog[open] {
+  animation: dialog-in 180ms ease-out;
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
 .task-dialog::backdrop,
 .auth-dialog::backdrop {
   background: rgba(15, 23, 42, 0.55);
@@ -600,6 +616,19 @@ body {
 .task-dialog input,
 .task-dialog select {
   min-height: 44px;
+}
+
+.task-dialog input[type="date"] {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.task-dialog input[type="date"]::-webkit-date-and-time-value {
+  text-align: left;
 }
 
 .task-dialog textarea {
