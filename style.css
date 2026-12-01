@@ -6,6 +6,7 @@
   --color-light-gray: #f4f4f4;
 
   --color-red: #ff002e;
+  --color-urgent: #dc2626;
   --color-green: #00AF2C;
   --color-blue: #0099ff;
   --color-orange: #ff9100;
@@ -343,7 +344,7 @@ body.dialog-open {
 }
 
 .dashboard-status-item:nth-child(2) h3 {
-  color: var(--color-red); /* สีแดง: (≤ 3 days) */
+  color: var(--color-urgent); /* สีแดง: (≤ 3 days) */
 }
 
 .dashboard-status-item:nth-child(3) h3 {
@@ -556,11 +557,12 @@ body.dialog-open {
   font-size: 12px;
   font-weight: 500;
   margin-top: 2px;
+  text-align: center;
 }
 
 /* สีสถานะวันคงเหลือ 3 ระดับ */
 .days-badge.urgent {
-  background-color: var(--color-red);
+  background-color: var(--color-urgent);
   color: #fff;
 }
 
@@ -587,6 +589,9 @@ body.dialog-open {
 /* 2. ตรงกลาง: เนื้อหางาน */
 .task-content {
   flex: 1; /* ขยายเต็มพื้นที่ว่างตรงกลาง */
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
   min-width: 0;
 }
 
@@ -599,7 +604,6 @@ body.dialog-open {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  margin-bottom: 12px;
 }
 
 .task-tag-stack {
@@ -636,15 +640,13 @@ body.dialog-open {
   font-size: 16px;
   font-weight: 600;
   color: var(--text-header-color);
-  margin-bottom: 2px;
 }
 
 .task-text-group {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 4px;
   min-width: 0;
-  margin-bottom: 12px;
 }
 
 .task-subtitle {
@@ -657,7 +659,6 @@ body.dialog-open {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  margin-top: 12px;
 }
 
 .task-progress-title {
