@@ -1,4 +1,4 @@
-const CACHE_NAME = "deadline-shell-v6";
+const CACHE_NAME = "deadline-shell-v7";
 const APP_SHELL = [
   "/",
   "/index.html",
@@ -13,12 +13,15 @@ const APP_SHELL = [
   "/auth.js",
   "/script.js",
   "/settings.js",
+  "/theme.js",
   "/i18n.js",
   "/pwa.js",
   "/manifest.webmanifest",
   "/assets/deadline-icon-192.png",
   "/assets/deadline-icon-512.png",
   "/assets/deadline-share.png",
+  "/assets/Deadline-black.png",
+  "/assets/Deadline-white.png",
   "/assets/icons/settings.svg",
   "/assets/icons/search.svg",
   "/assets/icons/arrow-down-wide-narrow.svg",

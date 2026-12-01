@@ -5,6 +5,8 @@ const signOutMessage = document.querySelector("#signout-confirmation-message");
 const accountEmail = document.querySelector("#settings-account-email");
 const accountSignIn = document.querySelector("#settings-account-signin");
 const menuButton = document.querySelector("#settings-menu-button");
+const themeButton = document.querySelector("#settings-theme");
+const themeCurrent = document.querySelector("#theme-current");
 const languageButton = document.querySelector("#settings-language");
 const languageDialog = document.querySelector("#language-dialog");
 const languageForm = document.querySelector("#language-form");
@@ -168,7 +170,21 @@ function updateLanguageDisplay() {
   languageCurrent.textContent = i18n.t(
     i18n.getLanguage() === "th" ? "language_thai" : "language_english",
   );
+  updateThemeDisplay();
 }
+
+function updateThemeDisplay() {
+  const isDark = window.DeadlineTheme.getTheme() === "dark";
+  themeButton.setAttribute("aria-pressed", String(isDark));
+  themeCurrent.textContent = i18n.t(isDark ? "theme_dark" : "theme_light");
+}
+
+themeButton.addEventListener("click", () => {
+  window.DeadlineTheme.setTheme(
+    window.DeadlineTheme.getTheme() === "dark" ? "light" : "dark",
+  );
+  updateThemeDisplay();
+});
 
 window.addEventListener("app-language-change", updateLanguageDisplay);
 updateLanguageDisplay();

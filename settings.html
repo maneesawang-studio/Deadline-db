@@ -12,6 +12,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="theme.js"></script>
     <link rel="stylesheet" href="style.css">
 </head>
 <body class="settings-page">
@@ -45,13 +46,14 @@
         </section>
 
         <section class="settings-section" aria-label="General settings" data-i18n-aria-label="settings_general">
-            <a class="settings-row" href="#theme">
+            <button class="settings-row settings-theme-row" type="button" id="settings-theme" aria-pressed="false">
                 <span class="settings-row-icon" aria-hidden="true">
                     <span class="icon icon-sun"></span>
                 </span>
                 <span data-i18n="switch_theme">Switch theme</span>
+                <span class="settings-theme-current" id="theme-current">Light</span>
                 <span class="icon icon-chevron-right settings-row-arrow" aria-hidden="true"></span>
-            </a>
+            </button>
             <button class="settings-row settings-language-row" type="button" id="settings-language" aria-haspopup="dialog" aria-controls="language-dialog">
                 <span class="settings-row-icon" aria-hidden="true">
                     <span class="icon icon-languages"></span>

@@ -10,17 +10,59 @@
   --color-blue: #0099ff;
   --color-purple: #a932d8;
   --color-gray: #888888;
+  --accent-surface-color: var(--color-blue);
+  --accent-foreground-color: var(--color-blue);
+  --accent-text-color: #ffffff;
+  --focus-ring-color: rgba(0, 153, 255, 0.12);
 
   --text-header-color: #090909;
   --text-subheader-color: #888888;
 
   --body-color: #f2f2f6;
   --navbar-color: #ffffff;
+  --surface-color: #ffffff;
+  --surface-raised-color: #ffffff;
+  --surface-hover-color: #f9f9f9;
+  --surface-subtle-color: #f2f2f6;
+  --border-color: #dfe3ea;
+  --separator-color: #f1f5f9;
+  --muted-border-color: #cbd5e1;
+  --info-background-color: #eaf6ff;
+  --info-border-color: #b9dfff;
+  --info-text-color: #155e91;
   --not-active-color: #888888;
+  --navbar-hover-color: #f4f4f4;
 
   --box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
 }
 
+[data-theme="dark"] {
+  color-scheme: dark;
+  --color-black: #f5f5f5;
+  --color-light-gray: #202020;
+  --color-gray: #a0a0a0;
+  --text-header-color: #f5f5f5;
+  --text-subheader-color: #a0a0a0;
+  --body-color: #080808;
+  --navbar-color: #0b0b0b;
+  --surface-color: #111111;
+  --surface-raised-color: #181818;
+  --surface-hover-color: #222222;
+  --surface-subtle-color: #1b1b1b;
+  --border-color: #252525;
+  --separator-color: #1d1d1d;
+  --muted-border-color: #3a3a3a;
+  --info-background-color: #171717;
+  --info-border-color: #252525;
+  --info-text-color: #d0d0d0;
+  --not-active-color: #a0a0a0;
+  --navbar-hover-color: #202020;
+  --accent-surface-color: var(--color-blue);
+  --accent-foreground-color: #d0d0d0;
+  --accent-text-color: #ffffff;
+  --focus-ring-color: rgba(208, 208, 208, 0.18);
+  --box-shadow: 0 2px 12px rgba(0, 0, 0, 0.24);
+}
 @supports (-webkit-touch-callout: none) {
   :root {
     --main-font: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
@@ -45,6 +87,7 @@ html {
 
 body {
   background-color: var(--body-color);
+  color: var(--text-header-color);
   min-height: 100vh;
 }
 
@@ -181,7 +224,7 @@ body.dialog-open {
 }
 
 .logo-dot {
-  color: #0099ff;
+  color: var(--accent-foreground-color);
 }
 
 .nav-links {
@@ -201,8 +244,8 @@ body.dialog-open {
   padding: 8px 16px;
   border: none;
   border-radius: 50px;
-  background: var(--color-blue);
-  color: #fff;
+  background: var(--accent-surface-color);
+  color: var(--accent-text-color);
   font-size: 13px;
   cursor: pointer;
 }
@@ -254,7 +297,7 @@ body.dialog-open {
   height: 56px;
   display: flex;
   align-items: center;
-  background-color: var(--color-white);
+  background-color: var(--surface-color);
   padding: 8px;
   border-radius: 99px; /* ทำให้ขอบมนโค้งเป็นทรงแคปซูลเหมือนในรูป */
 }
@@ -286,7 +329,7 @@ body.dialog-open {
 
 /* กำหนดสีหัวข้อแยกตามลำดับช่อง */
 .dashboard-status-item:nth-child(1) h3 {
-  color: var(--color-blue); /* สีฟ้า: In progress */
+  color: var(--accent-foreground-color); /* สีฟ้า: In progress */
 }
 
 .dashboard-status-item:nth-child(2) h3 {
@@ -306,8 +349,8 @@ body.dialog-open {
 
 /* ปุ่ม + Add สีฟ้า */
 .btn-add {
-  background-color: var(--color-blue);
-  color: var(--color-white);
+  background-color: var(--accent-surface-color);
+  color: var(--accent-text-color);
   border: none;
   min-height: 44px  ;
   padding: 10px 24px;
@@ -331,7 +374,7 @@ body.dialog-open {
 /* แถบปุ่มสลับซ้าย */
 .status-tabs {
   display: flex;
-  background-color: #ffffff;
+  background-color: var(--surface-color);
   min-width: 400px;
   border-radius: 50px;
   padding: 4px;
@@ -357,8 +400,8 @@ body.dialog-open {
 }
 
 .tab-btn.active {
-  background-color: var(--color-blue);
-  color: var(--color-white);
+  background-color: var(--accent-surface-color);
+  color: var(--accent-text-color);
 }
 
 /* กลุ่มช่องค้นหาขวา */
@@ -375,7 +418,7 @@ body.dialog-open {
   min-width: 0;
   display: flex;
   align-items: center;
-  background-color: #ffffff;
+  background-color: var(--surface-color);
   height: 44px;
   padding: 0 18px;
   border-radius: 50px;
@@ -389,7 +432,7 @@ body.dialog-open {
   background: transparent;
   width: 100%;
   font-size: 14px;
-  color: #111827;
+  color: var(--text-header-color);
 }
 
 .search-box .icon,
@@ -408,7 +451,7 @@ body.dialog-open {
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background-color: #ffffff;
+  background-color: var(--surface-color);
   border: none;
   display: flex;
   justify-content: center;
@@ -419,7 +462,7 @@ body.dialog-open {
 }
 
 .sort-btn:hover {
-  background-color: #f3f4f6;
+  background-color: var(--surface-hover-color);
 }
 
 /* กล่องที่ 4: แถบปุ่มหมวดหมู่ */
@@ -439,7 +482,7 @@ body.dialog-open {
   padding: 0 16px;              /* คุมเฉพาะความกว้างซ้าย-ขวา */
   border-radius: 50px;
   border: none;
-  background-color: #ffffff;
+  background-color: var(--surface-color);
   color: var(--not-active-color);
   font-size: 12px;
   font-weight: 500;
@@ -450,18 +493,18 @@ body.dialog-open {
 }
 
 .tag-btn:hover {
-  background-color: #f3f4f6;
+  background-color: var(--surface-hover-color);
 }
 
 /* สถานะปุ่มที่ถูกเลือก (สีฟ้าเหมือนในดีไซน์) */
 .tag-btn.active {
-  background-color: var(--color-blue);
-  color: #ffffff;
+  background-color: var(--accent-surface-color);
+  color: var(--accent-text-color);
 }
 
 /* กล่องหลักครอบรายการทั้งหมด */
 .task-list {
-  background-color: #ffffff;
+  background-color: var(--surface-color);
   border-radius: 24px;
   box-shadow: var(--box-shadow);
   overflow: visible;
@@ -476,7 +519,7 @@ body.dialog-open {
 }
 
 .task-item:hover {
-  background-color: #f9f9f9;
+  background-color: var(--surface-hover-color);
 }
 
 .task-item:first-child:hover {
@@ -532,8 +575,8 @@ body.dialog-open {
 }
 
 .days-badge.normal {
-  background-color: var(--color-blue);
-  color: #fff;
+  background-color: var(--accent-surface-color);
+  color: var(--accent-text-color);
 }
 
 /* 2. ตรงกลาง: เนื้อหางาน */
@@ -544,7 +587,7 @@ body.dialog-open {
 
 .task-item:not(:last-child) .task-content {
   padding-bottom: 24px;
-  border-bottom: 1px solid #f1f5f9;
+  border-bottom: 1px solid var(--separator-color);
 }
 
 .task-header {
@@ -574,8 +617,8 @@ body.dialog-open {
   display: inline-flex;
   align-items: center;
   flex: 0 0 auto;
-  background-color: #f2f2f6;
-  color: #323232;
+  background-color: var(--surface-subtle-color);
+  color: var(--text-header-color);
   font-size: 12px;
   font-weight: 500;
   height: 24px;
@@ -643,7 +686,7 @@ body.dialog-open {
   transform: translateX(-50%);
   border: 0;
   border-radius: 24px;
-  background: var(--color-white);
+  background: var(--surface-raised-color);
   box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
   color: var(--text-header-color);
   font-size: 14px;
@@ -670,7 +713,7 @@ body.dialog-open {
   border: 0;
   border-radius: 24px;
   color: var(--text-header-color);
-  background: var(--color-white);
+  background: var(--surface-raised-color);
   overflow-x: hidden;
   overflow-y: auto;
 }
@@ -751,9 +794,9 @@ body.dialog-open {
   width: 100%;
   min-width: 0;
   font-weight: 400;
-  border: 1px solid #dfe3ea;
+  border: 1px solid var(--border-color);
   border-radius: 16px;
-  background: var(--color-white);
+  background: var(--surface-raised-color);
   color: var(--text-header-color);
   outline: none;
 }
@@ -787,8 +830,8 @@ body.dialog-open {
 .task-dialog input:focus,
 .task-dialog textarea:focus,
 .task-dialog select:focus {
-  border-color: var(--color-blue);
-  box-shadow: 0 0 0 3px rgba(0, 153, 255, 0.12);
+  border-color: var(--accent-foreground-color);
+  box-shadow: 0 0 0 3px var(--focus-ring-color);
 }
 
 .auth-feedback {
@@ -800,7 +843,7 @@ body.dialog-open {
 .auth-switch {
   border: none;
   background: transparent;
-  color: var(--color-blue);
+  color: var(--accent-foreground-color);
   cursor: pointer;
   text-align: left;
 }
@@ -818,7 +861,7 @@ body.dialog-open {
   gap: 20px;
   padding: 24px;
   border-radius: 24px;
-  background: var(--color-white);
+  background: var(--surface-raised-color);
   box-shadow: 0 12px 40px rgba(15, 23, 42, 0.12);
 }
 
@@ -846,8 +889,8 @@ body.dialog-open {
 }
 
 .auth-tab.active {
-  background: var(--color-blue);
-  color: var(--color-white);
+  background: var(--accent-surface-color);
+  color: var(--accent-text-color);
 }
 
 .auth-card form {
@@ -866,7 +909,7 @@ body.dialog-open {
 .auth-card input {
   min-height: 44px;
   padding: 10px 12px;
-  border: 1px solid #dfe3ea;
+  border: 1px solid var(--border-color);
   border-radius: 10px;
   font: inherit;
   font-weight: 400;
@@ -876,8 +919,8 @@ body.dialog-open {
   min-height: 44px;
   border: none;
   border-radius: 50px;
-  background: var(--color-blue);
-  color: var(--color-white);
+  background: var(--accent-surface-color);
+  color: var(--accent-text-color);
   cursor: pointer;
   font-weight: 600;
 }
@@ -917,7 +960,7 @@ body.dialog-open {
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: var(--color-white);
+  background: var(--surface-color);
   color: var(--color-black);
   box-shadow: var(--box-shadow);
   text-decoration: none;
@@ -928,7 +971,7 @@ body.dialog-open {
   gap: 0;
   margin-bottom: 20px;
   border-radius: 24px;
-  background: var(--color-white);
+  background: var(--surface-color);
   box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
 }
 
@@ -968,8 +1011,8 @@ body.dialog-open {
   justify-self: start;
   padding: 0 18px;
   border-radius: 50px;
-  background: var(--color-blue);
-  color: var(--color-white);
+  background: var(--accent-surface-color);
+  color: var(--accent-text-color);
   font-size: 14px;
   font-weight: 600;
   text-decoration: none;
@@ -990,7 +1033,7 @@ body.dialog-open {
   gap: 8px;
   padding: 0 12px;
   border: 0;
-  border-bottom: 1px solid #f1f5f9;
+  border-bottom: 1px solid var(--separator-color);
   background: transparent;
   color: var(--text-header-color);
   font: inherit;
@@ -1004,7 +1047,7 @@ body.dialog-open {
 
 .settings-row:hover,
 .settings-row:active {
-  background: #f9f9f9;
+  background: var(--surface-hover-color);
 }
 
 .settings-section .settings-row:first-child:hover,
@@ -1042,8 +1085,17 @@ body.dialog-open {
   font-size: 13px;
 }
 
+.settings-theme-row {
+  grid-template-columns: 24px 1fr auto 16px;
+}
+
+.settings-theme-current {
+  color: var(--text-subheader-color);
+  font-size: 13px;
+}
+
 .settings-row-arrow {
-  color: #9aa3af;
+  color: var(--text-subheader-color);
   justify-self: end;
 }
 
@@ -1072,7 +1124,7 @@ body.dialog-open {
 }
 
 .auth-preview-link {
-  color: var(--color-blue);
+  color: var(--accent-foreground-color);
   font-size: 14px;
   text-align: center;
 }
@@ -1082,10 +1134,10 @@ body.dialog-open {
   max-width: 1240px;
   margin: 16px auto;
   padding: 12px 16px;
-  border: 1px solid #b9dfff;
+  border: 1px solid var(--info-border-color);
   border-radius: 12px;
-  background: #eaf6ff;
-  color: #155e91;
+  background: var(--info-background-color);
+  color: var(--info-text-color);
   font-size: 14px;
 }
 
@@ -1099,16 +1151,16 @@ body.dialog-open {
 .task-dialog-actions button {
   min-width: 84px;
   min-height: 44px;
-  border: 1px solid #dfe3ea;
+  border: 1px solid var(--border-color);
   border-radius: 24px;
-  background: var(--color-white);
+  background: var(--surface-raised-color);
   color: var(--text-header-color);
   cursor: pointer;
 }
 
 .task-dialog-actions button[type="submit"] {
-  background: var(--color-blue);
-  color: var(--color-white);
+  background: var(--accent-surface-color);
+  color: var(--accent-text-color);
 }
 
 .task-dialog-actions button.danger-button {
@@ -1131,16 +1183,16 @@ body.dialog-open {
   width: 20px;
   height: 20px;
   flex: 0 0 20px;
-  border: 1.5px solid #cbd5e1;
+  border: 1.5px solid var(--muted-border-color);
   border-radius: 24px;
-  background-color: #ffffff;
+  background-color: var(--surface-raised-color);
   cursor: pointer;
   position: relative;
 }
 
 .sub-progress-item input[type="checkbox"]:checked {
-  background-color: var(--color-blue);
-  border-color: var(--color-blue);
+  background-color: var(--accent-surface-color);
+  border-color: var(--accent-surface-color);
 }
 
 .sub-progress-item input[type="checkbox"]:checked::after {
@@ -1153,7 +1205,7 @@ body.dialog-open {
 }
 
 .sub-progress-item input[type="checkbox"]:focus-visible {
-  outline: 2px solid var(--color-blue);
+  outline: 2px solid var(--accent-foreground-color);
   outline-offset: 2px;
 }
 
@@ -1194,7 +1246,7 @@ body.dialog-open {
   min-width: 180px;
   overflow: hidden;
   border-radius: 24px;
-  background: var(--color-white);
+  background: var(--surface-raised-color);
   box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
 }
 
@@ -1206,7 +1258,7 @@ body.dialog-open {
   gap: 10px;
   padding: 0 12px;
   border: 0;
-  border-bottom: 1px solid #f1f5f9;
+  border-bottom: 1px solid var(--separator-color);
   border-radius: 0;
   background: transparent;
   color: var(--text-header-color);
@@ -1233,7 +1285,7 @@ body.dialog-open {
 
 .task-menu-items button:hover,
 .task-menu-items button:active {
-  background: #f9f9f9;
+  background: var(--surface-hover-color);
 }
 
 .task-menu-items button[data-action="delete"]:hover,
@@ -1243,8 +1295,13 @@ body.dialog-open {
 }
 
 .more-btn:hover {
-  background-color: #f2f2f6;
-  color: #000000;
+  background-color: var(--surface-subtle-color);
+  color: var(--color-black);
+}
+
+[data-theme="dark"] .logo img {
+  content: url("assets/Deadline-white.png");
+  filter: grayscale(1);
 }
 
 @media screen and (max-width: 768px) {
@@ -1318,7 +1375,7 @@ body.dialog-open {
     bottom: -12px;
     margin: 4px -12px -12px;
     padding: 12px;
-    background: var(--color-white);
+    background: var(--surface-raised-color);
   }
 
   .task-dialog-actions button {
