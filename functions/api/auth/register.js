@@ -4,6 +4,12 @@ export async function onRequestPost({ request, env }) {
   const input = await readJson(request);
   const email = typeof input?.email === "string" ? input.email.trim().toLowerCase() : "";
   const password = typeof input?.password === "string" ? input.password : "";
+  const confirmPassword = typeof input?.confirmPassword === "string"
+    ? input.confirmPassword
+    : "";
+  if (password !== confirmPassword) {
+    return json({ error: "Passwords do not match." }, 400);
+  }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return json({ error: "Enter a valid email address." }, 400);
   }

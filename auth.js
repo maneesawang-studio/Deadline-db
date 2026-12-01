@@ -3,6 +3,8 @@ let authMode = "login";
 const form = document.querySelector("#auth-page-form");
 const feedback = document.querySelector("#auth-page-feedback");
 const password = document.querySelector("#auth-page-password");
+const confirmPassword = document.querySelector("#auth-page-confirm-password");
+const confirmLabel = document.querySelector("#auth-page-confirm-label");
 
 async function request(path, options) {
   const response = await fetch(path, {
@@ -44,6 +46,9 @@ document.querySelectorAll("[data-auth-mode]").forEach((button) => {
       ? "Sign up"
       : "Sign in";
     password.autocomplete = isRegister ? "new-password" : "current-password";
+    confirmLabel.hidden = !isRegister;
+    confirmPassword.required = isRegister;
+    confirmPassword.value = "";
   });
 });
 
@@ -51,6 +56,11 @@ form.addEventListener("submit", async (event) => {
   event.preventDefault();
   const email = document.querySelector("#auth-page-email").value;
   const secret = password.value;
+  if (authMode === "register" && secret !== confirmPassword.value) {
+    feedback.textContent = "Passwords do not match.";
+    confirmPassword.focus();
+    return;
+  }
   const endpoint = authMode === "register"
     ? "/api/auth/register"
     : "/api/auth/login";
@@ -58,7 +68,11 @@ form.addEventListener("submit", async (event) => {
   try {
     await request(endpoint, {
       method: "POST",
-      body: JSON.stringify({ email, password: secret }),
+      body: JSON.stringify({
+        email,
+        password: secret,
+        ...(authMode === "register" ? { confirmPassword: confirmPassword.value } : {}),
+      }),
     });
     window.location.replace("dashboard.html");
   } catch (error) {

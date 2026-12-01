@@ -26,6 +26,10 @@
                 Password
                 <input id="auth-page-password" type="password" minlength="8" maxlength="128" autocomplete="current-password" required>
             </label>
+            <label id="auth-page-confirm-label" hidden>
+                Confirm password
+                <input id="auth-page-confirm-password" type="password" minlength="8" maxlength="128" autocomplete="new-password">
+            </label>
             <p class="auth-feedback" id="auth-page-feedback"></p>
             <button class="auth-submit" id="auth-page-submit" type="submit">Sign in</button>
         </form>

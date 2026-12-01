@@ -38,6 +38,10 @@ body {
   font-family: var(--main-font);
 }
 
+[hidden] {
+  display: none !important;
+}
+
 .navbar {
   height: 54px;
   display: flex;
