@@ -388,6 +388,7 @@ body.dialog-open {
   min-width: 400px;
   border-radius: 50px;
   padding: 4px;
+  gap: 4px;
   box-shadow: var(--box-shadow);
 }
 
