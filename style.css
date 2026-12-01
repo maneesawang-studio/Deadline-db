@@ -207,6 +207,7 @@ body.dialog-open {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  color: var(--text-header-color);
   text-decoration: none;
 }
 
