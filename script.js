@@ -4,13 +4,31 @@ const taskDialog = document.querySelector("#task-dialog");
 const taskForm = document.querySelector("#task-form");
 const taskSearch = document.querySelector("#task-search");
 const authEmail = document.querySelector("#auth-email");
+const authOpen = document.querySelector("#auth-open");
 const authLogout = document.querySelector("#auth-logout");
+const guestNotice = document.querySelector("#guest-notice");
 
 let tasks = [];
 let selectedStatus = "in_progress";
 let selectedCategory = "all";
 let sortAscending = true;
 let currentUser = null;
+
+const previewTasks = [
+  {
+    id: "preview-task",
+    title: "ส่งโปรเจกต์วิชา Web Development",
+    description: "ตัวอย่างงานสำหรับทดลองใช้ Dashboard",
+    category: "Study",
+    dueDate: "2026-12-06",
+    followUpDate: null,
+    status: "in_progress",
+    subtasks: [
+      { id: "preview-subtask-1", title: "วางโครงสร้างหน้าเว็บ", completed: true },
+      { id: "preview-subtask-2", title: "ทำหน้า Dashboard", completed: false },
+    ],
+  },
+];
 
 async function request(path, options) {
   const response = await fetch(path, {
@@ -267,6 +285,39 @@ taskForm.addEventListener("submit", async (event) => {
       })),
   };
 
+  if (!currentUser) {
+    if (id) {
+      tasks = tasks.map((task) =>
+        task.id === id
+          ? {
+              ...task,
+              ...payload,
+              subtasks: payload.subtasks.map((subtask) => ({
+                ...subtask,
+                id: subtask.id ?? crypto.randomUUID(),
+              })),
+            }
+          : task,
+      );
+    } else {
+      tasks = [
+        {
+          id: crypto.randomUUID(),
+          ...payload,
+          subtasks: payload.subtasks.map((subtask) => ({
+            ...subtask,
+            id: subtask.id ?? crypto.randomUUID(),
+          })),
+        },
+        ...tasks,
+      ];
+    }
+    taskDialog.close();
+    renderTasks();
+    showFeedback("Preview mode: changes are temporary and are not saved.");
+    return;
+  }
+
   try {
     const result = await request(id ? `/api/tasks/${encodeURIComponent(id)}` : "/api/tasks", {
       method: id ? "PUT" : "POST",
@@ -324,6 +375,12 @@ taskList.addEventListener("click", async (event) => {
   }
   if (button.dataset.action === "delete") {
     if (!window.confirm(`Delete "${task.title}"?`)) return;
+    if (!currentUser) {
+      tasks = tasks.filter((entry) => entry.id !== task.id);
+      renderTasks();
+      showFeedback("Preview mode: changes are temporary and are not saved.");
+      return;
+    }
     try {
       await request(`/api/tasks/${encodeURIComponent(task.id)}`, { method: "DELETE" });
       tasks = tasks.filter((entry) => entry.id !== task.id);
@@ -335,6 +392,19 @@ taskList.addEventListener("click", async (event) => {
     return;
   }
   if (button.dataset.action === "toggle-status") {
+    if (!currentUser) {
+      tasks = tasks.map((entry) =>
+        entry.id === task.id
+          ? {
+              ...entry,
+              status: entry.status === "completed" ? "in_progress" : "completed",
+            }
+          : entry,
+      );
+      renderTasks();
+      showFeedback("Preview mode: changes are temporary and are not saved.");
+      return;
+    }
     try {
       const result = await request(`/api/tasks/${encodeURIComponent(task.id)}`, {
         method: "PUT",
@@ -367,6 +437,12 @@ taskList.addEventListener("change", async (event) => {
         : subtask,
     ),
   };
+  if (!currentUser) {
+    tasks = tasks.map((entry) => (entry.id === task.id ? updated : entry));
+    renderTasks();
+    showFeedback("Preview mode: changes are temporary and are not saved.");
+    return;
+  }
   try {
     const result = await request(`/api/tasks/${encodeURIComponent(task.id)}`, {
       method: "PUT",
@@ -389,13 +465,24 @@ async function loadSession() {
     currentUser = null;
   }
   authEmail.textContent = currentUser?.email ?? "";
+  authOpen.hidden = Boolean(currentUser);
   authLogout.hidden = !currentUser;
+  guestNotice.hidden = Boolean(currentUser);
   if (currentUser) {
     await loadTasks();
   } else {
-    window.location.replace("index.html");
+    tasks = previewTasks.map((task) => ({
+      ...task,
+      subtasks: task.subtasks.map((subtask) => ({ ...subtask })),
+    }));
+    renderTasks();
+    showFeedback("Preview mode: changes are temporary and are not saved.");
   }
 }
+
+authOpen.addEventListener("click", () => {
+  window.location.href = "index.html";
+});
 
 authLogout.addEventListener("click", async () => {
   try {
