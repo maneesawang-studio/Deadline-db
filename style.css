@@ -211,6 +211,13 @@ body.dialog-open {
   text-decoration: none;
 }
 
+.logo:link,
+.logo:visited,
+.logo:hover,
+.logo:active {
+  color: var(--text-header-color);
+}
+
 .logo img {
   display: block;
   height: 36px;
@@ -1303,6 +1310,10 @@ body.dialog-open {
 [data-theme="dark"] .logo img {
   content: url("assets/Deadline-white.png");
   filter: grayscale(1);
+}
+
+[data-theme="dark"] .logo-dot {
+  color: var(--text-header-color);
 }
 
 @media screen and (max-width: 768px) {
