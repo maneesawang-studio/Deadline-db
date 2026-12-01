@@ -262,6 +262,17 @@ function openTaskDialog(task) {
 document.querySelector("#add-task").addEventListener("click", () => openTaskDialog());
 document.querySelector("#cancel-task").addEventListener("click", () => taskDialog.close());
 
+taskDialog.addEventListener("click", (event) => {
+  if (event.target !== taskDialog) return;
+  const rect = taskDialog.getBoundingClientRect();
+  const inside =
+    event.clientX >= rect.left &&
+    event.clientX <= rect.right &&
+    event.clientY >= rect.top &&
+    event.clientY <= rect.bottom;
+  if (!inside) taskDialog.close();
+});
+
 taskForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   const id = document.querySelector("#task-id").value;
