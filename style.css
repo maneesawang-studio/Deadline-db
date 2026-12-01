@@ -538,6 +538,82 @@ body {
   text-align: left;
 }
 
+.auth-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+
+.auth-card {
+  width: min(420px, 100%);
+  display: grid;
+  gap: 20px;
+  padding: 24px;
+  border-radius: 24px;
+  background: var(--color-white);
+  box-shadow: 0 12px 40px rgba(15, 23, 42, 0.12);
+}
+
+.auth-logo {
+  justify-self: start;
+}
+
+.auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 50px;
+  background: var(--body-color);
+}
+
+.auth-tab {
+  min-height: 44px;
+  border: none;
+  border-radius: 50px;
+  background: transparent;
+  color: var(--text-subheader-color);
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.auth-tab.active {
+  background: var(--color-blue);
+  color: var(--color-white);
+}
+
+.auth-card form {
+  display: grid;
+  gap: 12px;
+}
+
+.auth-card label {
+  display: grid;
+  gap: 6px;
+  color: var(--text-header-color);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.auth-card input {
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid #dfe3ea;
+  border-radius: 10px;
+  font: inherit;
+}
+
+.auth-submit {
+  min-height: 44px;
+  border: none;
+  border-radius: 50px;
+  background: var(--color-blue);
+  color: var(--color-white);
+  cursor: pointer;
+  font-weight: 600;
+}
+
 .task-dialog-actions {
   display: flex;
   justify-content: flex-end;

@@ -1,12 +1,32 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="th">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="refresh" content="0; url=dashboard.html">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Deadline.</title>
+    <title>Deadline - Sign in / Sign up</title>
+    <link rel="stylesheet" href="style.css">
 </head>
-<body>
-    <p>Opening dashboard… <a href="dashboard.html">Continue</a></p>
+<body class="auth-page">
+    <main class="auth-card" aria-live="polite">
+        <a class="logo auth-logo" href="index.html">Deadline.</a>
+        <div class="auth-tabs" role="tablist">
+            <button class="auth-tab active" type="button" data-auth-mode="login">Sign in</button>
+            <button class="auth-tab" type="button" data-auth-mode="register">Sign up</button>
+        </div>
+        <form id="auth-page-form">
+            <h1 id="auth-page-title">Sign in</h1>
+            <label>
+                Email
+                <input id="auth-page-email" type="email" autocomplete="email" required>
+            </label>
+            <label>
+                Password
+                <input id="auth-page-password" type="password" minlength="8" maxlength="128" autocomplete="current-password" required>
+            </label>
+            <p class="auth-feedback" id="auth-page-feedback"></p>
+            <button class="auth-submit" id="auth-page-submit" type="submit">Sign in</button>
+        </form>
+    </main>
+    <script src="auth.js" defer></script>
 </body>
 </html>

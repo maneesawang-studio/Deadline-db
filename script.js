@@ -3,20 +3,14 @@ const taskFeedback = document.querySelector("#task-feedback");
 const taskDialog = document.querySelector("#task-dialog");
 const taskForm = document.querySelector("#task-form");
 const taskSearch = document.querySelector("#task-search");
-const authDialog = document.querySelector("#auth-dialog");
-const authForm = document.querySelector("#auth-form");
 const authEmail = document.querySelector("#auth-email");
-const authOpen = document.querySelector("#auth-open");
 const authLogout = document.querySelector("#auth-logout");
-const authSwitch = document.querySelector("#auth-switch");
-const authFeedback = document.querySelector("#auth-feedback");
 
 let tasks = [];
 let selectedStatus = "in_progress";
 let selectedCategory = "all";
 let sortAscending = true;
 let currentUser = null;
-let authMode = "login";
 
 async function request(path, options) {
   const response = await fetch(path, {
@@ -387,26 +381,6 @@ taskList.addEventListener("change", async (event) => {
   }
 });
 
-function openAuthDialog(mode = "login") {
-  authMode = mode;
-  authForm.reset();
-  authFeedback.textContent = "";
-  const isRegister = mode === "register";
-  document.querySelector("#auth-dialog-title").textContent = isRegister
-    ? "Create account"
-    : "Sign in";
-  document.querySelector("#auth-submit").textContent = isRegister
-    ? "Create account"
-    : "Sign in";
-  document.querySelector("#auth-password-input").autocomplete = isRegister
-    ? "new-password"
-    : "current-password";
-  authSwitch.textContent = isRegister
-    ? "Already have an account? Sign in"
-    : "Create a new account";
-  authDialog.showModal();
-}
-
 async function loadSession() {
   try {
     const result = await request("/api/auth/me");
@@ -415,44 +389,13 @@ async function loadSession() {
     currentUser = null;
   }
   authEmail.textContent = currentUser?.email ?? "";
-  authOpen.hidden = Boolean(currentUser);
   authLogout.hidden = !currentUser;
   if (currentUser) {
     await loadTasks();
   } else {
-    tasks = [];
-    renderTasks();
-    showFeedback("Sign in to view and manage your tasks.");
+    window.location.replace("index.html");
   }
 }
-
-authOpen.addEventListener("click", () => openAuthDialog("login"));
-document.querySelector("#auth-cancel").addEventListener("click", () => authDialog.close());
-
-authSwitch.addEventListener("click", () => {
-  openAuthDialog(authMode === "login" ? "register" : "login");
-});
-
-authForm.addEventListener("submit", async (event) => {
-  event.preventDefault();
-  const email = document.querySelector("#auth-email-input").value;
-  const password = document.querySelector("#auth-password-input").value;
-  const endpoint = authMode === "register"
-    ? "/api/auth/register"
-    : "/api/auth/login";
-  authFeedback.textContent = "Please wait…";
-  try {
-    const result = await request(endpoint, {
-      method: "POST",
-      body: JSON.stringify({ email, password }),
-    });
-    currentUser = result.user;
-    authDialog.close();
-    await loadSession();
-  } catch (error) {
-    authFeedback.textContent = error instanceof Error ? error.message : "Sign in failed.";
-  }
-});
 
 authLogout.addEventListener("click", async () => {
   try {

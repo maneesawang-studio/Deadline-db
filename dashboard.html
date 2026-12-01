@@ -15,7 +15,7 @@
             <a href="#" class="logo">Deadline.</a>
             <ul class="nav-links">
                 <span id="auth-email" class="auth-email"></span>
-                <button class="auth-btn" id="auth-open" type="button">Sign in</button>
+                <button class="auth-btn" id="auth-open" type="button" hidden>Sign in / Sign up</button>
                 <button class="auth-btn" id="auth-logout" type="button" hidden>Logout</button>
                 <button class="hamburger-btn" aria-label="Menu">
                 <span></span>
@@ -124,25 +124,6 @@
                 <button type="button" id="cancel-task">Cancel</button>
                 <button type="submit">Save</button>
             </div>
-        </form>
-    </dialog>
-    <dialog class="auth-dialog" id="auth-dialog">
-        <form id="auth-form">
-            <h2 id="auth-dialog-title">Sign in</h2>
-            <label>
-                Email
-                <input id="auth-email-input" type="email" autocomplete="email" required>
-            </label>
-            <label>
-                Password
-                <input id="auth-password-input" type="password" minlength="8" maxlength="128" autocomplete="current-password" required>
-            </label>
-            <p class="auth-feedback" id="auth-feedback" role="status"></p>
-            <div class="task-dialog-actions">
-                <button type="button" id="auth-cancel">Cancel</button>
-                <button type="submit" id="auth-submit">Sign in</button>
-            </div>
-            <button type="button" class="auth-switch" id="auth-switch">Create a new account</button>
         </form>
     </dialog>
     <script src="script.js" defer></script>
