@@ -1167,6 +1167,11 @@ body.dialog-open {
   color: var(--accent-text-color);
 }
 
+.task-dialog-actions button.cancel-button {
+  background: var(--color-light-gray);
+  color: var(--text-header-color);
+}
+
 .task-dialog-actions button.danger-button {
   border-color: var(--color-red);
   background: var(--color-red);
