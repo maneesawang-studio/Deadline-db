@@ -841,7 +841,7 @@ body.dialog-open {
   display: grid;
   gap: 0;
   margin-bottom: 20px;
-  border-radius: 16px;
+  border-radius: 24px;
   background: var(--color-white);
   box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
 }
@@ -870,6 +870,16 @@ body.dialog-open {
 .settings-row:hover,
 .settings-row:active {
   background: #f9f9f9;
+}
+
+.settings-section .settings-row:first-child:hover,
+.settings-section .settings-row:first-child:active {
+  border-radius: 24px 24px 0 0;
+}
+
+.settings-section .settings-row:last-child:hover,
+.settings-section .settings-row:last-child:active {
+  border-radius: 0 0 24px 24px;
 }
 
 .settings-section .settings-row:last-child {
