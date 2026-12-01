@@ -140,7 +140,7 @@ body {
 .container {
   max-width: 1240px;
   margin: 16px auto;
-  padding: 0 8px;
+  padding: 0 12px;
 }
 
 /* จัดกล่องสถานะกับปุ่ม + Add ให้อยู่ซ้าย-ขวาในแถวเดียวกัน */
@@ -375,6 +375,17 @@ body {
 
 .task-item:hover {
   background-color: #f9f9f9;
+}
+
+.task-item:first-child:hover {
+  border-radius: 24px 24px 0 0;
+}
+
+.task-item:last-child:hover {
+  border-radius: 0 0 24px 24px;
+}
+
+.task-item:only-child:hover {
   border-radius: 24px;
 }
 
@@ -438,7 +449,6 @@ body {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 2px;
   margin-bottom: 12px;
 }
 
