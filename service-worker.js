@@ -1,9 +1,14 @@
-const CACHE_NAME = "deadline-shell-v5";
+const CACHE_NAME = "deadline-shell-v6";
 const APP_SHELL = [
   "/",
   "/index.html",
   "/dashboard.html",
   "/settings.html",
+  "/install-app.html",
+  "/about.html",
+  "/contact.html",
+  "/faq.html",
+  "/privacy.html",
   "/style.css",
   "/auth.js",
   "/script.js",

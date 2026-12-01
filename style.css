@@ -932,6 +932,10 @@ body.dialog-open {
   box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
 }
 
+.settings-page-placeholder {
+  min-height: 120px;
+}
+
 .settings-account-content {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
