@@ -37,6 +37,10 @@ body {
   min-height: 100vh;
 }
 
+body.dialog-open {
+  overflow: hidden;
+}
+
 * {
   margin: 0;
   padding: 0;

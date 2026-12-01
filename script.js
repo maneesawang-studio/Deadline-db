@@ -256,11 +256,15 @@ function openTaskDialog(task) {
   document.querySelector("#task-follow-up-input").value = task?.followUpDate ?? "";
   document.querySelector("#task-subtasks-input").value =
     task?.subtasks.map((subtask) => subtask.title).join("\n") ?? "";
+  document.body.classList.add("dialog-open");
   taskDialog.showModal();
 }
 
 document.querySelector("#add-task").addEventListener("click", () => openTaskDialog());
 document.querySelector("#cancel-task").addEventListener("click", () => taskDialog.close());
+taskDialog.addEventListener("close", () => {
+  document.body.classList.remove("dialog-open");
+});
 
 taskDialog.addEventListener("click", (event) => {
   if (event.target !== taskDialog) return;
