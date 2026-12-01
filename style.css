@@ -589,6 +589,7 @@ body {
 .task-dialog select {
   width: 100%;
   min-width: 0;
+  font-weight: 400;
   border: 1px solid #dfe3ea;
   border-radius: 16px;
   background: var(--color-white);
@@ -854,6 +855,13 @@ body {
     display: none;
   }
 
+  input,
+  textarea,
+  select,
+  .search-box input {
+    font-size: 16px;
+  }
+
   .task-dialog,
   .auth-dialog {
     width: calc(100% - 16px);
@@ -881,7 +889,7 @@ body {
 
   .task-dialog input,
   .task-dialog select {
-    min-height: 42px;
+    min-height: 44px;
   }
 
   .task-dialog textarea {
