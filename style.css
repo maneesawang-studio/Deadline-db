@@ -958,6 +958,7 @@ body.dialog-open {
   font-size: 14px;
   font-weight: 600;
   text-decoration: none;
+  margin-top: 8px;
 }
 
 .settings-account-signin:hover,
