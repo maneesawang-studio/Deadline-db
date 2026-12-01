@@ -5,6 +5,8 @@ const languageButton = document.querySelector("#settings-language");
 const languageDialog = document.querySelector("#language-dialog");
 const languageForm = document.querySelector("#language-form");
 const languageSelect = document.querySelector("#language-select");
+const languageCurrent = document.querySelector("#language-current");
+const languageDialogFeedback = document.querySelector("#language-dialog-feedback");
 const cancelLanguageButton = document.querySelector("#cancel-language");
 const settingsFeedback = document.querySelector("#settings-feedback");
 let currentUser = null;
@@ -24,7 +26,9 @@ async function request(path, options) {
   });
   const result = await response.json();
   if (!response.ok) {
-    throw new Error(i18n.error(result.error || `Request failed (${response.status}).`));
+    throw new Error(
+      i18n.error(result.error || i18n.t("request_failed", { status: response.status })),
+    );
   }
   return result;
 }
@@ -35,18 +39,26 @@ async function loadLanguagePreference() {
     const result = await response.json();
     if (response.status === 401) return;
     if (!response.ok) {
-      throw new Error(result.error || `Request failed (${response.status}).`);
+      throw new Error(
+        result.error || i18n.t("request_failed", { status: response.status }),
+      );
     }
 
     currentUser = result.user;
     if (currentUser?.language) i18n.setLanguage(currentUser.language);
-  } catch {
-    showFeedback(i18n.t("language_load_failed"));
+  } catch (error) {
+    showFeedback(
+      error instanceof Error
+        ? i18n.error(error.message)
+        : i18n.t("language_load_failed"),
+    );
   }
 }
 
 languageButton.addEventListener("click", () => {
   languageSelect.value = i18n.getLanguage();
+  languageDialogFeedback.textContent = "";
+  languageDialogFeedback.hidden = true;
   languageDialog.showModal();
   document.body.classList.add("dialog-open");
 });
@@ -88,17 +100,23 @@ languageForm.addEventListener("submit", async (event) => {
     }
     languageDialog.close();
   } catch (error) {
-    showFeedback(
-      error instanceof Error ? error.message : i18n.t("language_save_failed"),
-    );
+    languageDialogFeedback.textContent =
+      error instanceof Error ? i18n.error(error.message) : i18n.t("language_save_failed");
+    languageDialogFeedback.hidden = false;
   } finally {
     saveButton.disabled = false;
   }
 });
 
-window.addEventListener("app-language-change", () => {
+function updateLanguageDisplay() {
   languageSelect.value = i18n.getLanguage();
-});
+  languageCurrent.textContent = i18n.t(
+    i18n.getLanguage() === "th" ? "language_thai" : "language_english",
+  );
+}
+
+window.addEventListener("app-language-change", updateLanguageDisplay);
+updateLanguageDisplay();
 
 menuButton.addEventListener("click", () => {
   window.location.href = "dashboard.html";

@@ -892,6 +892,15 @@ body.dialog-open {
   color: var(--color-black);
 }
 
+.settings-language-row {
+  grid-template-columns: 24px 1fr auto 16px;
+}
+
+.settings-language-current {
+  color: var(--text-subheader-color);
+  font-size: 13px;
+}
+
 .settings-row-arrow {
   color: #9aa3af;
   justify-self: end;
@@ -919,6 +928,11 @@ body.dialog-open {
   color: var(--text-subheader-color);
   font-size: 13px;
   text-align: center;
+}
+
+.language-dialog-feedback {
+  color: var(--color-red);
+  font-size: 13px;
 }
 
 .auth-preview-link {

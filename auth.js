@@ -17,7 +17,7 @@ async function request(path, options) {
   });
   const result = await response.json();
   if (!response.ok) {
-    throw new Error(result.error || `Request failed (${response.status}).`);
+    throw new Error(result.error || i18n.t("request_failed", { status: response.status }));
   }
   return result;
 }

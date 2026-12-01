@@ -24,21 +24,23 @@ const categoryTranslationKeys = {
   Finance: "category_finance",
 };
 
-const previewTasks = [
-  {
-    id: "preview-task",
-    title: "ส่งโปรเจกต์วิชา Web Development",
-    description: "ตัวอย่างงานสำหรับทดลองใช้ Dashboard",
-    category: "Study",
-    dueDate: "2026-12-06",
-    followUpDate: null,
-    status: "in_progress",
-    subtasks: [
-      { id: "preview-subtask-1", title: "วางโครงสร้างหน้าเว็บ", completed: true },
-      { id: "preview-subtask-2", title: "ทำหน้า Dashboard", completed: false },
-    ],
-  },
-];
+function createPreviewTasks() {
+  return [
+    {
+      id: "preview-task",
+      title: i18n.t("preview_task_title"),
+      description: i18n.t("preview_task_description"),
+      category: "Study",
+      dueDate: "2026-12-06",
+      followUpDate: null,
+      status: "in_progress",
+      subtasks: [
+        { id: "preview-subtask-1", title: i18n.t("preview_subtask_plan"), completed: true },
+        { id: "preview-subtask-2", title: i18n.t("preview_subtask_dashboard"), completed: false },
+      ],
+    },
+  ];
+}
 
 async function request(path, options) {
   const response = await fetch(path, {
@@ -50,7 +52,7 @@ async function request(path, options) {
   });
   const result = await response.json();
   if (!response.ok) {
-    throw new Error(result.error || `Request failed (${response.status}).`);
+    throw new Error(result.error || i18n.t("request_failed", { status: response.status }));
   }
   return result;
 }
@@ -518,7 +520,7 @@ async function loadSession() {
   if (currentUser) {
     await loadTasks();
   } else {
-    tasks = previewTasks.map((task) => ({
+    tasks = createPreviewTasks().map((task) => ({
       ...task,
       subtasks: task.subtasks.map((subtask) => ({ ...subtask })),
     }));

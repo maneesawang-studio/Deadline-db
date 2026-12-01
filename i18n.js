@@ -22,6 +22,10 @@ const messages = {
     logout: "Logout",
     auth_open: "Sign in / Sign up",
     guest_notice: "Preview mode — changes are temporary. Sign in or sign up to save your tasks.",
+    preview_task_title: "Finish Web Development project",
+    preview_task_description: "Sample task for exploring the dashboard.",
+    preview_subtask_plan: "Plan the web page structure",
+    preview_subtask_dashboard: "Build the dashboard",
     in_progress: "In progress",
     due_in_three_days: "(≤ 3 days)",
     finished: "Finish",
@@ -63,6 +67,7 @@ const messages = {
     sub_progress_updated: "Sub progress updated.",
     task_delete_confirmation: 'Delete "{title}"?',
     something_went_wrong: "Something went wrong.",
+    request_failed: "Request failed ({status}).",
     settings_heading: "Settings",
     settings_general: "General settings",
     settings_more: "More settings",
@@ -130,6 +135,10 @@ const messages = {
     logout: "ออกจากระบบ",
     auth_open: "เข้าสู่ระบบ / สมัครสมาชิก",
     guest_notice: "โหมดทดลอง — การเปลี่ยนแปลงจะไม่ถูกบันทึก เข้าสู่ระบบหรือสมัครสมาชิกเพื่อบันทึกงาน",
+    preview_task_title: "ส่งโปรเจกต์วิชา Web Development",
+    preview_task_description: "ตัวอย่างงานสำหรับทดลองใช้ Dashboard",
+    preview_subtask_plan: "วางโครงสร้างหน้าเว็บ",
+    preview_subtask_dashboard: "ทำหน้า Dashboard",
     in_progress: "กำลังทำ",
     due_in_three_days: "(≤ 3 วัน)",
     finished: "เสร็จแล้ว",
@@ -160,7 +169,7 @@ const messages = {
     deadline_label: "กำหนดส่ง",
     follow_up_label: "ติดตาม",
     no_deadline: "ไม่มีกำหนดส่ง",
-    days_left: "วันที่เหลือ",
+    days_left: "วันคงเหลือ",
     sub_progress: "ความคืบหน้างานย่อย",
     no_tasks_found: "ไม่พบงาน",
     loading_tasks: "กำลังโหลดงาน…",
@@ -171,6 +180,7 @@ const messages = {
     sub_progress_updated: "อัปเดตงานย่อยแล้ว",
     task_delete_confirmation: 'ต้องการลบ "{title}" หรือไม่?',
     something_went_wrong: "เกิดข้อผิดพลาด",
+    request_failed: "คำขอล้มเหลว ({status})",
     settings_heading: "ตั้งค่า",
     settings_general: "การตั้งค่าทั่วไป",
     settings_more: "การตั้งค่าเพิ่มเติม",
@@ -239,17 +249,38 @@ const apiErrorKeys = {
   "This email is already registered.": "api_email_exists",
   "Language must be en or th.": "api_language_invalid",
   "Failed to fetch": "api_network_error",
+  "Load failed": "api_network_error",
+  "Network request failed": "api_network_error",
   "NetworkError when attempting to fetch resource.": "api_network_error",
 };
 
 const supportedLanguages = ["en", "th"];
-const storedLanguage = localStorage.getItem("deadline-language");
+function readStoredLanguage() {
+  try {
+    return localStorage.getItem("deadline-language");
+  } catch (error) {
+    if (error?.name !== "SecurityError") throw error;
+    console.warn("Browser storage is unavailable; using English until a language is selected.", error);
+    return null;
+  }
+}
+
+function storeLanguage(language) {
+  try {
+    localStorage.setItem("deadline-language", language);
+  } catch (error) {
+    if (!["SecurityError", "QuotaExceededError"].includes(error?.name)) throw error;
+    console.warn("Browser storage is unavailable; the language preference may not persist locally.", error);
+  }
+}
+
+const storedLanguage = readStoredLanguage();
 let currentLanguage = supportedLanguages.includes(storedLanguage) ? storedLanguage : "en";
 
 function translate(key, values = {}) {
   const message = messages[currentLanguage][key] ?? messages.en[key] ?? key;
   return message.replace(/\{(\w+)\}/g, (match, name) =>
-    Object.hasOwn(values, name) ? String(values[name]) : match
+    Object.prototype.hasOwnProperty.call(values, name) ? String(values[name]) : match
   );
 }
 
@@ -273,8 +304,8 @@ function setLanguage(language) {
   if (!supportedLanguages.includes(language)) {
     throw new RangeError(`Unsupported language: ${language}`);
   }
+  storeLanguage(language);
   currentLanguage = language;
-  localStorage.setItem("deadline-language", language);
   applyTranslations();
   window.dispatchEvent(
     new CustomEvent("app-language-change", { detail: { language } }),
@@ -284,7 +315,6 @@ function setLanguage(language) {
 window.DeadlineI18n = {
   t: translate,
   error(message) {
-    if (currentLanguage === "en") return message;
     const key = apiErrorKeys[message];
     return key ? translate(key) : message;
   },

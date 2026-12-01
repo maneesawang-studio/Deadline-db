@@ -10,7 +10,7 @@ Deadline Dashboard เป็นเว็บบันทึกงานที่�
 - `script.js` — การทำงานของหน้าเว็บและเรียก API
 - `style.css` — การตกแต่งหน้าเว็บ
 - `functions/api/tasks.js` และ `functions/api/tasks/[id].js` — API งาน
-- `migrations/0001_create_tasks.sql` — คำสั่งสร้างตารางฐานข้อมูล
+- `migrations/` — คำสั่งสร้างและปรับปรุงตารางฐานข้อมูล
 - `wrangler.toml` — การตั้งค่าเชื่อมต่อ Cloudflare D1
 
 ## ส่วนที่ 1: สิ่งที่ต้องเตรียม
@@ -169,6 +169,7 @@ API สำหรับดูงานทั้งหมดอยู่ที่ 
 - เปลี่ยน URL ของภาพ `og:image` และ `twitter:image` ใน `index.html` หากใช้โดเมนที่ไม่ใช่ `deadline-dashboard.pages.dev`
 - ติดตั้ง Deadline ได้จาก **Settings > Install app** เมื่อเปิดเว็บผ่าน HTTPS; หากเบราว์เซอร์ไม่แสดงหน้าต่างติดตั้ง ให้เลือก **Install app** หรือ **Add to Home Screen** จากเมนูเบราว์เซอร์
 - `manifest.webmanifest` กำหนดชื่อและไอคอนแอป ส่วน `service-worker.js` เตรียมไฟล์หน้าเว็บสำหรับเปิดแบบออฟไลน์
+- รองรับ English และภาษาไทย โดยเริ่มต้นเป็น English; เปลี่ยนได้ที่ **Settings > Language** ภาษาจะซิงก์กับบัญชีเมื่อเข้าสู่ระบบ และบันทึกในเบราว์เซอร์สำหรับโหมด Preview
 
 ### Preview และบัญชีผู้ใช้
 
