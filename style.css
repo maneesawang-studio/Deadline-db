@@ -928,17 +928,21 @@ body.dialog-open {
 
 .settings-account-content {
   display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
   gap: 4px;
   padding: 14px 16px;
 }
 
 .settings-account-label {
+  grid-column: 1;
   color: var(--text-subheader-color);
   font-size: 13px;
   font-weight: 500;
 }
 
 .settings-account-email {
+  grid-column: 1;
   color: var(--text-header-color);
   font-size: 14px;
   font-weight: 500;
@@ -946,6 +950,7 @@ body.dialog-open {
 }
 
 .settings-account-signin {
+  grid-column: 1;
   min-height: 44px;
   display: inline-flex;
   align-items: center;
@@ -1033,10 +1038,14 @@ body.dialog-open {
 }
 
 .settings-signout {
+  grid-column: 2;
+  grid-row: 1 / span 2;
   min-width: 80px;
   min-height: 44px;
   display: block;
-  margin: 24px auto 0;
+  align-self: center;
+  justify-self: end;
+  margin: 0;
   padding: 8px 14px;
   border: 0;
   border-radius: 50px;
