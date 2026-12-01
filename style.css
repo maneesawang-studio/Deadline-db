@@ -520,9 +520,13 @@ body {
 
 .task-dialog,
 .auth-dialog {
+  position: fixed;
+  inset: 0;
   width: calc(100% - 12px);
   max-width: 600px;
-  max-height: calc(100vh - 32px);
+  height: fit-content;
+  max-height: calc(100dvh - 24px);
+  overscroll-behavior: contain;
   margin: auto;
   padding: 16px;
   border: 0;
@@ -841,6 +845,52 @@ body {
 
   .logo-name {
     display: none;
+  }
+
+  .task-dialog,
+  .auth-dialog {
+    width: calc(100% - 16px);
+    max-width: none;
+    max-height: calc(100dvh - 16px);
+    margin: 8px auto;
+    padding: 12px;
+    border-radius: 20px;
+  }
+
+  .task-dialog form,
+  .auth-dialog form {
+    gap: 10px;
+  }
+
+  .task-dialog h2 {
+    margin: 4px 0 8px;
+    font-size: 21px;
+  }
+
+  .task-dialog label {
+    gap: 6px;
+    font-size: 14px;
+  }
+
+  .task-dialog input,
+  .task-dialog select {
+    min-height: 42px;
+  }
+
+  .task-dialog textarea {
+    max-height: 96px;
+  }
+
+  .task-dialog-actions {
+    position: sticky;
+    bottom: -12px;
+    margin: 4px -12px -12px;
+    padding: 12px;
+    background: var(--color-white);
+  }
+
+  .task-dialog-actions button {
+    flex: 1;
   }
 
   .dashboard-status {
