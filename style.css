@@ -870,6 +870,7 @@ body.dialog-open {
   font-size: 14px;
   border: 0;
   background: transparent;
+  color: #000000;
   text-align: left;
   cursor: pointer;
 }
