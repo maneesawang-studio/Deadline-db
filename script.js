@@ -1,0 +1,381 @@
+const taskList = document.querySelector("#task-list");
+const taskFeedback = document.querySelector("#task-feedback");
+const taskDialog = document.querySelector("#task-dialog");
+const taskForm = document.querySelector("#task-form");
+const taskSearch = document.querySelector("#task-search");
+
+let tasks = [];
+let selectedStatus = "in_progress";
+let selectedCategory = "all";
+let sortAscending = true;
+
+async function request(path, options) {
+  const response = await fetch(path, {
+    ...options,
+    headers: {
+      "content-type": "application/json",
+      ...options?.headers,
+    },
+  });
+  const result = await response.json();
+  if (!response.ok) {
+    throw new Error(result.error || `Request failed (${response.status}).`);
+  }
+  return result;
+}
+
+function showFeedback(message = "") {
+  taskFeedback.textContent = message;
+}
+
+function showFailure(error) {
+  showFeedback(error instanceof Error ? error.message : "Something went wrong.");
+}
+
+function daysUntil(date) {
+  if (!date) return null;
+  const due = new Date(`${date}T00:00:00`);
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  return Math.ceil((due - today) / 86400000);
+}
+
+function formatDate(date) {
+  if (!date) return "";
+  return new Date(`${date}T00:00:00`).toLocaleDateString(undefined, {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+  });
+}
+
+function createTag(text) {
+  const tag = document.createElement("span");
+  tag.className = "task-tag";
+  tag.textContent = text;
+  return tag;
+}
+
+function createActionButton(action, text) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.dataset.action = action;
+  button.textContent = text;
+  return button;
+}
+
+function renderTask(task) {
+  const item = document.createElement("article");
+  item.className = "task-item";
+  item.dataset.taskId = task.id;
+
+  const remaining = daysUntil(task.dueDate);
+  const badge = document.createElement("div");
+  badge.className = "days-badge";
+  badge.classList.add(
+    remaining === null || remaining > 7
+      ? "normal"
+      : remaining <= 3
+        ? "urgent"
+        : "warning",
+  );
+  const daysNumber = document.createElement("span");
+  daysNumber.className = "days-num";
+  daysNumber.textContent = remaining === null ? "—" : String(Math.max(remaining, 0));
+  const daysLabel = document.createElement("span");
+  daysLabel.className = "days-text";
+  daysLabel.textContent = remaining === null ? "No deadline" : "Days left";
+  badge.append(daysNumber, daysLabel);
+
+  const content = document.createElement("div");
+  content.className = "task-content";
+  const header = document.createElement("div");
+  header.className = "task-header";
+  const tagStack = document.createElement("div");
+  tagStack.className = "task-tag-stack";
+  const tags = document.createElement("div");
+  tags.className = "task-tags";
+  if (task.dueDate) tags.append(createTag(`Deadline ${formatDate(task.dueDate)}`));
+  tags.append(createTag(task.category));
+  tagStack.append(tags);
+  if (task.followUpDate) {
+    tagStack.append(createTag(`Follow-up ${formatDate(task.followUpDate)}`));
+  }
+
+  const actions = document.createElement("details");
+  actions.className = "task-menu";
+  const summary = document.createElement("summary");
+  summary.className = "more-btn";
+  summary.setAttribute("aria-label", "Task options");
+  summary.innerHTML =
+    '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2"></circle><circle cx="12" cy="12" r="2"></circle><circle cx="12" cy="19" r="2"></circle></svg>';
+  const menu = document.createElement("div");
+  menu.className = "task-menu-items";
+  menu.append(
+    createActionButton("edit", "Edit"),
+    createActionButton("delete", "Delete"),
+    createActionButton(
+      "toggle-status",
+      task.status === "completed" ? "Reopen" : "Mark complete",
+    ),
+  );
+  actions.append(summary, menu);
+  header.append(tagStack, actions);
+
+  const title = document.createElement("h4");
+  title.className = "task-title";
+  title.textContent = task.title;
+  content.append(header, title);
+  if (task.description) {
+    const description = document.createElement("p");
+    description.className = "task-subtitle";
+    description.textContent = task.description;
+    content.append(description);
+  }
+
+  if (task.subtasks.length > 0) {
+    const progress = document.createElement("section");
+    progress.className = "task-progress";
+    const heading = document.createElement("h5");
+    heading.className = "task-progress-title";
+    heading.textContent = "Sub progress";
+    const subtaskList = document.createElement("div");
+    subtaskList.className = "task-progress-list";
+    for (const subtask of task.subtasks) {
+      const label = document.createElement("label");
+      label.className = "sub-progress-item";
+      const checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+      checkbox.checked = subtask.completed;
+      checkbox.dataset.subtaskId = subtask.id;
+      const text = document.createElement("span");
+      text.textContent = subtask.title;
+      label.append(checkbox, text);
+      subtaskList.append(label);
+    }
+    progress.append(heading, subtaskList);
+    content.append(progress);
+  }
+
+  item.append(badge, content);
+  return item;
+}
+
+function updateStatusCounts() {
+  const active = tasks.filter((task) => task.status === "in_progress");
+  document.querySelector("#status-in-progress").textContent = String(active.length);
+  document.querySelector("#status-finished").textContent = String(
+    tasks.filter((task) => task.status === "completed").length,
+  );
+  document.querySelector("#status-due-soon").textContent = String(
+    active.filter((task) => {
+      const remaining = daysUntil(task.dueDate);
+      return remaining !== null && remaining >= 0 && remaining <= 3;
+    }).length,
+  );
+}
+
+function visibleTasks() {
+  const query = taskSearch.value.trim().toLocaleLowerCase();
+  return tasks
+    .filter((task) => task.status === selectedStatus)
+    .filter((task) => {
+      if (selectedCategory === "all") return true;
+      if (selectedCategory === "due-soon") {
+        const remaining = daysUntil(task.dueDate);
+        return remaining !== null && remaining >= 0 && remaining <= 3;
+      }
+      return task.category === selectedCategory;
+    })
+    .filter((task) =>
+      `${task.title} ${task.description} ${task.category}`
+        .toLocaleLowerCase()
+        .includes(query),
+    )
+    .sort((a, b) => {
+      if (!a.dueDate) return b.dueDate ? 1 : 0;
+      if (!b.dueDate) return -1;
+      return sortAscending
+        ? a.dueDate.localeCompare(b.dueDate)
+        : b.dueDate.localeCompare(a.dueDate);
+    });
+}
+
+function renderTasks() {
+  taskList.replaceChildren();
+  const shownTasks = visibleTasks();
+  for (const task of shownTasks) taskList.append(renderTask(task));
+  if (shownTasks.length === 0) {
+    const empty = document.createElement("p");
+    empty.className = "task-empty";
+    empty.textContent = "No tasks found.";
+    taskList.append(empty);
+  }
+  updateStatusCounts();
+}
+
+async function loadTasks() {
+  showFeedback("Loading tasks…");
+  const result = await request("/api/tasks");
+  tasks = result.tasks;
+  renderTasks();
+  showFeedback();
+}
+
+function openTaskDialog(task) {
+  taskForm.reset();
+  document.querySelector("#task-dialog-title").textContent = task
+    ? "Edit task"
+    : "Add task";
+  document.querySelector("#task-id").value = task?.id ?? "";
+  document.querySelector("#task-title-input").value = task?.title ?? "";
+  document.querySelector("#task-description-input").value = task?.description ?? "";
+  document.querySelector("#task-category-input").value = task?.category ?? "Personal";
+  document.querySelector("#task-due-date-input").value = task?.dueDate ?? "";
+  document.querySelector("#task-follow-up-input").value = task?.followUpDate ?? "";
+  document.querySelector("#task-subtasks-input").value =
+    task?.subtasks.map((subtask) => subtask.title).join("\n") ?? "";
+  taskDialog.showModal();
+}
+
+document.querySelector("#add-task").addEventListener("click", () => openTaskDialog());
+document.querySelector("#cancel-task").addEventListener("click", () => taskDialog.close());
+
+taskForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const id = document.querySelector("#task-id").value;
+  const original = tasks.find((task) => task.id === id);
+  const payload = {
+    title: document.querySelector("#task-title-input").value,
+    description: document.querySelector("#task-description-input").value,
+    category: document.querySelector("#task-category-input").value,
+    dueDate: document.querySelector("#task-due-date-input").value || null,
+    followUpDate: document.querySelector("#task-follow-up-input").value || null,
+    status: original?.status ?? "in_progress",
+    subtasks: document
+      .querySelector("#task-subtasks-input")
+      .value.split("\n")
+      .map((title) => title.trim())
+      .filter(Boolean)
+      .map((title, index) => ({
+        id: original?.subtasks[index]?.id,
+        title,
+        completed: original?.subtasks[index]?.completed ?? false,
+      })),
+  };
+
+  try {
+    const result = await request(id ? `/api/tasks/${encodeURIComponent(id)}` : "/api/tasks", {
+      method: id ? "PUT" : "POST",
+      body: JSON.stringify(payload),
+    });
+    if (id) {
+      tasks = tasks.map((task) => (task.id === id ? result.task : task));
+    } else {
+      tasks = [result.task, ...tasks];
+    }
+    taskDialog.close();
+    renderTasks();
+    showFeedback("Task saved.");
+  } catch (error) {
+    showFailure(error);
+  }
+});
+
+document.querySelector(".status-tabs").addEventListener("click", (event) => {
+  const button = event.target.closest("[data-status]");
+  if (!button) return;
+  selectedStatus = button.dataset.status;
+  document.querySelectorAll(".tab-btn").forEach((tab) => {
+    tab.classList.toggle("active", tab === button);
+  });
+  renderTasks();
+});
+
+document.querySelector(".category-tags").addEventListener("click", (event) => {
+  const button = event.target.closest("[data-category]");
+  if (!button) return;
+  selectedCategory = button.dataset.category;
+  document.querySelectorAll(".tag-btn").forEach((tag) => {
+    tag.classList.toggle("active", tag === button);
+  });
+  renderTasks();
+});
+
+taskSearch.addEventListener("input", renderTasks);
+document.querySelector("#sort-tasks").addEventListener("click", () => {
+  sortAscending = !sortAscending;
+  renderTasks();
+});
+
+taskList.addEventListener("click", async (event) => {
+  const button = event.target.closest("[data-action]");
+  if (!button) return;
+  const item = button.closest("[data-task-id]");
+  const task = tasks.find((entry) => entry.id === item.dataset.taskId);
+  if (!task) return;
+
+  if (button.dataset.action === "edit") {
+    openTaskDialog(task);
+    return;
+  }
+  if (button.dataset.action === "delete") {
+    if (!window.confirm(`Delete "${task.title}"?`)) return;
+    try {
+      await request(`/api/tasks/${encodeURIComponent(task.id)}`, { method: "DELETE" });
+      tasks = tasks.filter((entry) => entry.id !== task.id);
+      renderTasks();
+      showFeedback("Task deleted.");
+    } catch (error) {
+      showFailure(error);
+    }
+    return;
+  }
+  if (button.dataset.action === "toggle-status") {
+    try {
+      const result = await request(`/api/tasks/${encodeURIComponent(task.id)}`, {
+        method: "PUT",
+        body: JSON.stringify({
+          ...task,
+          status: task.status === "completed" ? "in_progress" : "completed",
+        }),
+      });
+      tasks = tasks.map((entry) => (entry.id === task.id ? result.task : entry));
+      renderTasks();
+      showFeedback("Task status updated.");
+    } catch (error) {
+      showFailure(error);
+    }
+  }
+});
+
+taskList.addEventListener("change", async (event) => {
+  const checkbox = event.target.closest('input[type="checkbox"][data-subtask-id]');
+  if (!checkbox) return;
+  const item = checkbox.closest("[data-task-id]");
+  const task = tasks.find((entry) => entry.id === item.dataset.taskId);
+  if (!task) return;
+
+  const updated = {
+    ...task,
+    subtasks: task.subtasks.map((subtask) =>
+      subtask.id === checkbox.dataset.subtaskId
+        ? { ...subtask, completed: checkbox.checked }
+        : subtask,
+    ),
+  };
+  try {
+    const result = await request(`/api/tasks/${encodeURIComponent(task.id)}`, {
+      method: "PUT",
+      body: JSON.stringify(updated),
+    });
+    tasks = tasks.map((entry) => (entry.id === task.id ? result.task : entry));
+    renderTasks();
+    showFeedback("Sub progress updated.");
+  } catch (error) {
+    checkbox.checked = !checkbox.checked;
+    showFailure(error);
+  }
+});
+
+loadTasks().catch(showFailure);

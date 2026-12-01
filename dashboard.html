@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deadline Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="body">
+    <nav class="navbar">
+        <div class="nav-menu" >
+            <a href="#" class="logo">Deadline.</a>
+            <ul class="nav-links">
+                <button class="hamburger-btn" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+                </button>
+            </ul>
+        </div>
+    </nav>
+    <main class="container">
+    <!-- กล่องที่ 2 -->
+    <div class="header-top">
+        <div class="dashboard-status">
+        <div class="dashboard-status-item">
+            <h3>In progress</h3>
+            <p id="status-in-progress">0</p>
+        </div>
+        <div class="dashboard-status-item">
+            <h3>(≤ 3 days)</h3>
+            <p id="status-due-soon">0</p>
+        </div>
+        <div class="dashboard-status-item">
+            <h3>Finish</h3>
+            <p id="status-finished">0</p>
+        </div>
+        </div>
+        <button class="btn-add" id="add-task" type="button">+ Add</button>
+    </div>
+    <!-- กล่องที่ 3: แถบสลับสถานะและช่องค้นหา -->
+    <div class="filter-bar">
+        <!-- ฝั่งซ้าย: ปุ่มสลับสถานะ -->
+        <div class="status-tabs">
+            <button class="tab-btn active" type="button" data-status="in_progress">In progress</button>
+            <button class="tab-btn" type="button" data-status="completed">Finish</button>
+        </div>
+
+        <!-- ฝั่งขวา: ช่องค้นหา + ปุ่มเรียงลำดับ -->
+        <div class="search-group">
+            <div class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#888888" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input id="task-search" type="search" placeholder="Search for a schedule">
+            </div>
+            
+            <button class="sort-btn" id="sort-tasks" type="button" aria-label="Sort by deadline">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#888888" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <!-- ลูกศรชี้ลง (ซ้าย) -->
+                    <path d="M7 4v16"></path>
+                    <path d="m3 16 4 4 4-4"></path>
+                    <!-- ลูกศรชี้ขึ้น (ขวา) -->
+                    <path d="M17 20V4"></path>
+                    <path d="m13 8 4-4 4 4"></path>
+                </svg>
+            </button>
+        </div>
+    </div>
+    <!-- กล่องที่ 4: แถบปุ่มหมวดหมู่ -->
+        <div class="category-tags">
+        <button class="tag-btn active" type="button" data-category="all">All</button>
+        <button class="tag-btn" type="button" data-category="due-soon">≤ 3 days</button>
+        <button class="tag-btn" type="button" data-category="Jobs">Jobs</button>
+        <button class="tag-btn" type="button" data-category="Study">Study</button>
+        <button class="tag-btn" type="button" data-category="Finance">Finance</button>
+    </div>
+    <!-- กล่องที่ 5: รายการงานทั้งหมด -->
+    <div class="task-list" id="task-list" aria-live="polite"></div>
+    <p class="task-feedback" id="task-feedback" role="status"></p>
+    </main>
+
+    <dialog class="task-dialog" id="task-dialog">
+        <form id="task-form">
+            <h2 id="task-dialog-title">Add task</h2>
+            <input id="task-id" type="hidden">
+            <label>
+                Title
+                <input id="task-title-input" name="title" maxlength="200" required>
+            </label>
+            <label>
+                Description
+                <textarea id="task-description-input" name="description" rows="2"></textarea>
+            </label>
+            <label>
+                Category
+                <select id="task-category-input" name="category">
+                    <option>Personal</option>
+                    <option>Jobs</option>
+                    <option>Study</option>
+                    <option>Finance</option>
+                </select>
+            </label>
+            <label>
+                Deadline
+                <input id="task-due-date-input" name="dueDate" type="date">
+            </label>
+            <label>
+                Follow-up
+                <input id="task-follow-up-input" name="followUpDate" type="date">
+            </label>
+            <label>
+                Sub progress (one item per line)
+                <textarea id="task-subtasks-input" name="subtasks" rows="4"></textarea>
+            </label>
+            <div class="task-dialog-actions">
+                <button type="button" id="cancel-task">Cancel</button>
+                <button type="submit">Save</button>
+            </div>
+        </form>
+    </dialog>
+    <script src="script.js" defer></script>
+</body>
+</html>
