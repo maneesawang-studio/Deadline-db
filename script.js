@@ -1,14 +1,13 @@
 const taskList = document.querySelector("#task-list");
 const taskFeedback = document.querySelector("#task-feedback");
 const taskDialog = document.querySelector("#task-dialog");
+const deleteConfirmationDialog = document.querySelector("#delete-confirmation-dialog");
+const deleteConfirmationMessage = document.querySelector("#delete-confirmation-message");
 const taskForm = document.querySelector("#task-form");
 const taskSearch = document.querySelector("#task-search");
 const authEmail = document.querySelector("#auth-email");
 const authOpen = document.querySelector("#auth-open");
-const authLogout = document.querySelector("#auth-logout");
 const guestNotice = document.querySelector("#guest-notice");
-const navMenuButton = document.querySelector("#nav-menu-button");
-const navMenuDropdown = document.querySelector("#nav-menu-dropdown");
 const i18n = window.DeadlineI18n;
 
 let tasks = [];
@@ -16,6 +15,7 @@ let selectedStatus = "in_progress";
 let selectedCategory = "all";
 let sortAscending = true;
 let currentUser = null;
+let feedbackTimer;
 
 const categoryTranslationKeys = {
   Personal: "category_personal",
@@ -57,15 +57,59 @@ async function request(path, options) {
   return result;
 }
 
-function showFeedback(message = "") {
+function showFeedback(message = "", state = "success", duration = 3200) {
+  clearTimeout(feedbackTimer);
   taskFeedback.textContent = message;
+  taskFeedback.dataset.state = state;
+  taskFeedback.hidden = !message;
+  if (message && duration > 0) {
+    feedbackTimer = window.setTimeout(() => {
+      taskFeedback.hidden = true;
+      taskFeedback.textContent = "";
+    }, duration);
+  }
 }
 
 function showFailure(error) {
   showFeedback(
     error instanceof Error ? i18n.error(error.message) : i18n.t("something_went_wrong"),
+    "error",
+    6000,
   );
 }
+
+function confirmTaskDeletion(task) {
+  deleteConfirmationMessage.textContent = i18n.t("task_delete_confirmation", {
+    title: task.title,
+  });
+  deleteConfirmationDialog.returnValue = "";
+  document.body.classList.add("dialog-open");
+
+  const confirmation = new Promise((resolve) => {
+    deleteConfirmationDialog.addEventListener(
+      "close",
+      () => {
+        document.body.classList.remove("dialog-open");
+        resolve(deleteConfirmationDialog.returnValue === "confirm");
+      },
+      { once: true },
+    );
+  });
+
+  deleteConfirmationDialog.showModal();
+  return confirmation;
+}
+
+deleteConfirmationDialog.addEventListener("click", (event) => {
+  if (event.target !== deleteConfirmationDialog) return;
+  const rect = deleteConfirmationDialog.getBoundingClientRect();
+  const inside =
+    event.clientX >= rect.left &&
+    event.clientX <= rect.right &&
+    event.clientY >= rect.top &&
+    event.clientY <= rect.bottom;
+  if (!inside) deleteConfirmationDialog.close("cancel");
+});
 
 function daysUntil(date) {
   if (!date) return null;
@@ -96,11 +140,16 @@ function createTag(text) {
   return tag;
 }
 
-function createActionButton(action, text) {
+function createActionButton(action, text, iconName) {
   const button = document.createElement("button");
   button.type = "button";
   button.dataset.action = action;
-  button.textContent = text;
+  const icon = document.createElement("span");
+  icon.className = `icon icon-${iconName}`;
+  icon.setAttribute("aria-hidden", "true");
+  const label = document.createElement("span");
+  label.textContent = text;
+  button.append(icon, label);
   return button;
 }
 
@@ -151,16 +200,19 @@ function renderTask(task) {
   const summary = document.createElement("summary");
   summary.className = "more-btn";
   summary.setAttribute("aria-label", i18n.t("task_options"));
-  summary.innerHTML =
-    '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2"></circle><circle cx="12" cy="12" r="2"></circle><circle cx="12" cy="19" r="2"></circle></svg>';
+  const menuIcon = document.createElement("span");
+  menuIcon.className = "icon icon-ellipsis-vertical";
+  menuIcon.setAttribute("aria-hidden", "true");
+  summary.append(menuIcon);
   const menu = document.createElement("div");
   menu.className = "task-menu-items";
   menu.append(
-    createActionButton("edit", i18n.t("edit")),
-    createActionButton("delete", i18n.t("delete")),
+    createActionButton("edit", i18n.t("edit"), "pencil"),
+    createActionButton("delete", i18n.t("delete"), "trash-2"),
     createActionButton(
       "toggle-status",
       task.status === "completed" ? i18n.t("reopen") : i18n.t("mark_complete"),
+      task.status === "completed" ? "rotate-ccw" : "check",
     ),
   );
   actions.append(summary, menu);
@@ -262,7 +314,7 @@ function renderTasks() {
 }
 
 async function loadTasks() {
-  showFeedback(i18n.t("loading_tasks"));
+  showFeedback(i18n.t("loading_tasks"), "info", 0);
   const result = await request("/api/tasks");
   tasks = result.tasks;
   renderTasks();
@@ -422,11 +474,11 @@ taskList.addEventListener("click", async (event) => {
     return;
   }
   if (button.dataset.action === "delete") {
-    if (!window.confirm(i18n.t("task_delete_confirmation", { title: task.title }))) return;
+    if (!(await confirmTaskDeletion(task))) return;
     if (!currentUser) {
       tasks = tasks.filter((entry) => entry.id !== task.id);
       renderTasks();
-      showFeedback(i18n.t("preview_unsaved"));
+      showFeedback(i18n.t("task_deleted_preview"));
       return;
     }
     try {
@@ -440,17 +492,20 @@ taskList.addEventListener("click", async (event) => {
     return;
   }
   if (button.dataset.action === "toggle-status") {
+    const nextStatus = task.status === "completed" ? "in_progress" : "completed";
     if (!currentUser) {
       tasks = tasks.map((entry) =>
         entry.id === task.id
           ? {
               ...entry,
-              status: entry.status === "completed" ? "in_progress" : "completed",
+              status: nextStatus,
             }
           : entry,
       );
       renderTasks();
-      showFeedback(i18n.t("preview_unsaved"));
+      showFeedback(
+        i18n.t(nextStatus === "completed" ? "task_completed_preview" : "task_reopened_preview"),
+      );
       return;
     }
     try {
@@ -458,12 +513,14 @@ taskList.addEventListener("click", async (event) => {
         method: "PUT",
         body: JSON.stringify({
           ...task,
-          status: task.status === "completed" ? "in_progress" : "completed",
+          status: nextStatus,
         }),
       });
       tasks = tasks.map((entry) => (entry.id === task.id ? result.task : entry));
       renderTasks();
-      showFeedback(i18n.t("task_status_updated"));
+      showFeedback(
+        i18n.t(result.task.status === "completed" ? "task_completed" : "task_reopened"),
+      );
     } catch (error) {
       showFailure(error);
     }
@@ -515,7 +572,6 @@ async function loadSession() {
   }
   authEmail.textContent = currentUser?.email ?? "";
   authOpen.hidden = Boolean(currentUser);
-  authLogout.hidden = !currentUser;
   guestNotice.hidden = Boolean(currentUser);
   if (currentUser) {
     await loadTasks();
@@ -531,28 +587,6 @@ async function loadSession() {
 
 authOpen.addEventListener("click", () => {
   window.location.href = "index.html";
-});
-
-navMenuButton.addEventListener("click", () => {
-  const isOpen = !navMenuDropdown.hidden;
-  navMenuDropdown.hidden = isOpen;
-  navMenuButton.setAttribute("aria-expanded", String(!isOpen));
-});
-
-document.addEventListener("click", (event) => {
-  if (event.target.closest(".nav-menu-control")) return;
-  navMenuDropdown.hidden = true;
-  navMenuButton.setAttribute("aria-expanded", "false");
-});
-
-authLogout.addEventListener("click", async () => {
-  try {
-    await request("/api/auth/logout", { method: "POST", body: "{}" });
-  } catch (error) {
-    showFailure(error);
-  } finally {
-    await loadSession();
-  }
 });
 
 loadSession();

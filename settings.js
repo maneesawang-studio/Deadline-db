@@ -1,5 +1,7 @@
 const i18n = window.DeadlineI18n;
 const signOutButton = document.querySelector("#settings-signout");
+const signOutDialog = document.querySelector("#signout-confirmation-dialog");
+const signOutMessage = document.querySelector("#signout-confirmation-message");
 const menuButton = document.querySelector("#settings-menu-button");
 const languageButton = document.querySelector("#settings-language");
 const languageDialog = document.querySelector("#language-dialog");
@@ -10,11 +12,51 @@ const languageDialogFeedback = document.querySelector("#language-dialog-feedback
 const cancelLanguageButton = document.querySelector("#cancel-language");
 const settingsFeedback = document.querySelector("#settings-feedback");
 let currentUser = null;
+let feedbackTimer;
 
-function showFeedback(message) {
+function showFeedback(message, state = "success", duration = 3200) {
+  clearTimeout(feedbackTimer);
   settingsFeedback.textContent = message;
+  settingsFeedback.dataset.state = state;
   settingsFeedback.hidden = !message;
+  if (message && duration > 0) {
+    feedbackTimer = window.setTimeout(() => {
+      settingsFeedback.hidden = true;
+      settingsFeedback.textContent = "";
+    }, duration);
+  }
 }
+
+function confirmSignOut() {
+  signOutMessage.textContent = i18n.t("sign_out_confirmation");
+  signOutDialog.returnValue = "";
+  document.body.classList.add("dialog-open");
+
+  const confirmation = new Promise((resolve) => {
+    signOutDialog.addEventListener(
+      "close",
+      () => {
+        document.body.classList.remove("dialog-open");
+        resolve(signOutDialog.returnValue === "confirm");
+      },
+      { once: true },
+    );
+  });
+
+  signOutDialog.showModal();
+  return confirmation;
+}
+
+signOutDialog.addEventListener("click", (event) => {
+  if (event.target !== signOutDialog) return;
+  const rect = signOutDialog.getBoundingClientRect();
+  const inside =
+    event.clientX >= rect.left &&
+    event.clientX <= rect.right &&
+    event.clientY >= rect.top &&
+    event.clientY <= rect.bottom;
+  if (!inside) signOutDialog.close("cancel");
+});
 
 async function request(path, options) {
   const response = await fetch(path, {
@@ -51,6 +93,8 @@ async function loadLanguagePreference() {
       error instanceof Error
         ? i18n.error(error.message)
         : i18n.t("language_load_failed"),
+      "error",
+      6000,
     );
   }
 }
@@ -123,14 +167,25 @@ menuButton.addEventListener("click", () => {
 });
 
 signOutButton.addEventListener("click", async () => {
+  if (!(await confirmSignOut())) return;
+  signOutButton.disabled = true;
+
   try {
-    await fetch("/api/auth/logout", {
+    const response = await fetch("/api/auth/logout", {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: "{}",
     });
-  } finally {
-    window.location.replace("index.html");
+    if (!response.ok) throw new Error(i18n.t("sign_out_failed"));
+    showFeedback(i18n.t("sign_out_success"));
+    window.setTimeout(() => window.location.replace("index.html"), 1400);
+  } catch (error) {
+    signOutButton.disabled = false;
+    showFeedback(
+      error instanceof Error ? i18n.error(error.message) : i18n.t("sign_out_failed"),
+      "error",
+      6000,
+    );
   }
 });
 

@@ -1,4 +1,4 @@
-const CACHE_NAME = "deadline-shell-v1";
+const CACHE_NAME = "deadline-shell-v2";
 const APP_SHELL = [
   "/",
   "/index.html",
@@ -14,6 +14,23 @@ const APP_SHELL = [
   "/assets/deadline-icon-192.png",
   "/assets/deadline-icon-512.png",
   "/assets/deadline-share.png",
+  "/assets/icons/settings.svg",
+  "/assets/icons/search.svg",
+  "/assets/icons/arrow-down-wide-narrow.svg",
+  "/assets/icons/ellipsis-vertical.svg",
+  "/assets/icons/chevron-left.svg",
+  "/assets/icons/sun.svg",
+  "/assets/icons/languages.svg",
+  "/assets/icons/chevron-right.svg",
+  "/assets/icons/download.svg",
+  "/assets/icons/circle-help.svg",
+  "/assets/icons/message-square.svg",
+  "/assets/icons/shield-check.svg",
+  "/assets/icons/menu.svg",
+  "/assets/icons/check.svg",
+  "/assets/icons/pencil.svg",
+  "/assets/icons/trash-2.svg",
+  "/assets/icons/rotate-ccw.svg",
 ];
 
 self.addEventListener("install", (event) => {
