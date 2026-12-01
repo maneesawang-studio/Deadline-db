@@ -159,22 +159,36 @@ function renderTask(task) {
   item.dataset.taskId = task.id;
 
   const remaining = daysUntil(task.dueDate);
+  const isFinished = task.status === "completed";
   const badge = document.createElement("div");
   badge.className = "days-badge";
-  badge.classList.add(
-    remaining === null || remaining > 7
-      ? "normal"
-      : remaining <= 3
-        ? "urgent"
-        : "warning",
-  );
-  const daysNumber = document.createElement("span");
-  daysNumber.className = "days-num";
-  daysNumber.textContent = remaining === null ? "—" : String(Math.max(remaining, 0));
+  if (isFinished) {
+    badge.classList.add("completed");
+    const finishedIcon = document.createElement("span");
+    finishedIcon.className = "icon icon-check days-complete-icon";
+    finishedIcon.setAttribute("aria-hidden", "true");
+    badge.append(finishedIcon);
+  } else {
+    badge.classList.add(
+      remaining === null || remaining > 7
+        ? "normal"
+        : remaining <= 3
+          ? "urgent"
+          : "warning",
+    );
+    const daysNumber = document.createElement("span");
+    daysNumber.className = "days-num";
+    daysNumber.textContent = remaining === null ? "—" : String(Math.max(remaining, 0));
+    badge.append(daysNumber);
+  }
   const daysLabel = document.createElement("span");
   daysLabel.className = "days-text";
-  daysLabel.textContent = remaining === null ? i18n.t("no_deadline") : i18n.t("days_left");
-  badge.append(daysNumber, daysLabel);
+  daysLabel.textContent = isFinished
+    ? i18n.t("finished")
+    : remaining === null
+      ? i18n.t("no_deadline")
+      : i18n.t("days_left");
+  badge.append(daysLabel);
 
   const content = document.createElement("div");
   content.className = "task-content";

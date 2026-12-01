@@ -8,7 +8,7 @@
   --color-red: #ff002e;
   --color-green: #00AF2C;
   --color-blue: #0099ff;
-  --color-purple: #a932d8;
+  --color-orange: #e08001;
   --color-gray: #888888;
   --accent-surface-color: var(--color-blue);
   --accent-foreground-color: var(--color-blue);
@@ -30,6 +30,7 @@
   --info-background-color: #eaf6ff;
   --info-border-color: #b9dfff;
   --info-text-color: #155e91;
+  --dialog-backdrop-color: rgba(15, 23, 42, 0.55);
   --not-active-color: #888888;
   --navbar-hover-color: #f4f4f4;
 
@@ -47,7 +48,7 @@
   --navbar-color: #0b0b0b;
   --surface-color: #111111;
   --surface-raised-color: #181818;
-  --surface-hover-color: #222222;
+  --surface-hover-color: #151515;
   --surface-subtle-color: #1b1b1b;
   --border-color: #252525;
   --separator-color: #1d1d1d;
@@ -55,10 +56,11 @@
   --info-background-color: #171717;
   --info-border-color: #252525;
   --info-text-color: #d0d0d0;
+  --dialog-backdrop-color: rgba(0, 0, 0, 0.68);
   --not-active-color: #a0a0a0;
-  --navbar-hover-color: #202020;
+  --navbar-hover-color: #101010;
   --accent-surface-color: var(--color-blue);
-  --accent-foreground-color: #d0d0d0;
+  --accent-foreground-color: var(--color-blue);
   --accent-text-color: #ffffff;
   --focus-ring-color: rgba(208, 208, 208, 0.18);
   --box-shadow: 0 2px 12px rgba(0, 0, 0, 0.24);
@@ -526,22 +528,6 @@ body.dialog-open {
   gap: 16px;
 }
 
-.task-item:hover {
-  background-color: var(--surface-hover-color);
-}
-
-.task-item:first-child:hover {
-  border-radius: 24px 24px 0 0;
-}
-
-.task-item:last-child:hover {
-  border-radius: 0 0 24px 24px;
-}
-
-.task-item:only-child:hover {
-  border-radius: 24px;
-}
-
 /* เส้นคั่นแนวนอนระหว่างรายการ (เว้นรายการสุดท้าย) */
 .task-item:not(:last-child) {
   padding-bottom: 0;
@@ -578,13 +564,23 @@ body.dialog-open {
 }
 
 .days-badge.warning {
-  background-color: var(--color-purple);
+  background-color: var(--color-orange);
   color: #fff;
 }
 
 .days-badge.normal {
   background-color: var(--accent-surface-color);
   color: var(--accent-text-color);
+}
+
+.days-badge.completed {
+  background-color: var(--color-green);
+  color: #fff;
+}
+
+.days-complete-icon {
+  width: 22px;
+  height: 22px;
 }
 
 /* 2. ตรงกลาง: เนื้อหางาน */
@@ -744,7 +740,7 @@ body.dialog-open {
 
 .task-dialog::backdrop,
 .auth-dialog::backdrop {
-  background: rgba(15, 23, 42, 0.55);
+  background: var(--dialog-backdrop-color);
 }
 
 .task-dialog form,
@@ -1307,13 +1303,12 @@ body.dialog-open {
   color: var(--color-black);
 }
 
-[data-theme="dark"] .logo img {
-  content: url("assets/Deadline-white.png");
-  filter: grayscale(1);
-}
-
 [data-theme="dark"] .logo-dot {
   color: var(--text-header-color);
+}
+
+[data-theme="dark"] .more-btn:hover {
+  background-color: var(--surface-hover-color);
 }
 
 @media screen and (max-width: 768px) {
