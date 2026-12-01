@@ -81,7 +81,10 @@ async function loadLanguagePreference() {
   try {
     const response = await fetch("/api/auth/me");
     const result = await response.json();
-    if (response.status === 401) return;
+    if (response.status === 401) {
+      accountSignIn.hidden = false;
+      return;
+    }
     if (!response.ok) {
       throw new Error(
         result.error || i18n.t("request_failed", { status: response.status }),
