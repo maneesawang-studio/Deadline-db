@@ -166,7 +166,7 @@ API สำหรับดูงานทั้งหมดอยู่ที่ 
 ## SEO การแชร์ และการติดตั้งแอป
 
 - หน้าแรกกำหนด title และ description สำหรับการค้นหา พร้อมภาพแชร์ขนาด 1200×630 ที่ `assets/deadline-share.png`
-- เปลี่ยน URL ของภาพ `og:image` และ `twitter:image` ใน `index.html` หากใช้โดเมนที่ไม่ใช่ `deadline-dashboard.pages.dev`
+- ใช้โดเมนโครงการที่เชื่อมกับ Cloudflare Pages (`dead2line.com`) เป็น URL หลักของภาพ `og:image` และ `twitter:image` ใน `index.html`
 - ติดตั้ง Deadline ได้จาก **Settings > Install app** เมื่อเปิดเว็บผ่าน HTTPS; หากเบราว์เซอร์ไม่แสดงหน้าต่างติดตั้ง ให้เลือก **Install app** หรือ **Add to Home Screen** จากเมนูเบราว์เซอร์
 - `manifest.webmanifest` กำหนดชื่อและไอคอนแอป ส่วน `service-worker.js` เตรียมไฟล์หน้าเว็บสำหรับเปิดแบบออฟไลน์
 - ไอคอนส่วนติดต่อผู้ใช้ใช้ไฟล์จาก [Lucide v1.85.0](https://lucide.dev/icons) ใน `assets/icons/`; เก็บไว้ในโปรเจกต์เพื่อให้ทำงานแบบออฟไลน์ และดูเงื่อนไขการใช้งานได้ที่ `assets/icons/LICENSE.txt`
