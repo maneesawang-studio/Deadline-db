@@ -12,7 +12,7 @@
   --days-warning-bg: #ffebe0;
   --days-warning-text: #ff5900;
   --days-normal-bg: #e8f6ff;
-  --days-normal-text: #0099ff;
+  --days-normal-text: #ffffff;
   --color-green: #00AF2C;
   --color-blue: #0099ff;
   --color-orange: #ff9100;
@@ -53,15 +53,15 @@
   --days-urgent-text: #dc2626;
   --days-warning-bg: #221108;
   --days-warning-text: #ff5900;
-  --days-normal-bg: #0b1216;
+  --days-normal-bg: #080808;
   --days-normal-text: #0099ff;
   --text-header-color: #f5f5f5;
   --text-subheader-color: #a0a0a0;
   --body-color: #080808;
   --navbar-color: #0b0b0b;
-  --surface-color: #111111;
-  --surface-raised-color: #111111;
-  --surface-hover-color: #151515;
+  --surface-color: #131313;
+  --surface-raised-color: #131313;
+  --surface-hover-color: #252525;
   --surface-subtle-color: #1b1b1b;
   --border-color: #252525;
   --separator-color: #1d1d1d;
