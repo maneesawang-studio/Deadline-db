@@ -1,7 +1,8 @@
-const CACHE_NAME = "deadline-shell-v8";
+const CACHE_NAME = "deadline-shell-v9";
 const APP_SHELL = [
   "/",
   "/index.html",
+  "/404.html",
   "/dashboard.html",
   "/settings.html",
   "/install-app.html",
