@@ -1045,7 +1045,7 @@ body.dialog-open {
 }
 
 .settings-container {
-  width: min(560px, calc(100% - 32px));
+  width: min(760px, calc(100% - 32px));
   margin: 24px auto;
 }
 
