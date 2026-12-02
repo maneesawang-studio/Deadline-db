@@ -550,7 +550,7 @@ body.dialog-open {
 .task-item {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 16px;
   min-width: 0;
   padding: 16px 16px 32px;
   background-color: var(--surface-raised-color);
@@ -1423,7 +1423,7 @@ body.dialog-open {
   }
 
   .task-item {
-    gap: 12px;
+    gap: 8px;
     padding: 12px 12px 24px;
     border-radius: 24px;
   }
