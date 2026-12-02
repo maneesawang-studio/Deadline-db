@@ -4,7 +4,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title data-i18n="privacy_page_title">Deadline - Privacy</title>
-    <meta name="robots" content="noindex, nofollow">
+    <meta name="description" data-i18n-content="privacy_description" content="Learn what information Deadline stores, how account and preview data are used, and how you can control saved tasks and preferences.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://dead2line.com/privacy">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" data-i18n-content="og_locale" content="en_US">
+    <meta property="og:site_name" content="Deadline">
+    <meta property="og:title" data-i18n-content="privacy_page_title" content="Deadline - Privacy">
+    <meta property="og:description" data-i18n-content="privacy_description" content="Learn what information Deadline stores, how account and preview data are used, and how you can control saved tasks and preferences.">
+    <meta property="og:url" content="https://dead2line.com/privacy">
+    <meta property="og:image" content="https://dead2line.com/assets/deadline-share.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" data-i18n-content="privacy_page_title" content="Deadline - Privacy">
+    <meta name="twitter:description" data-i18n-content="privacy_description" content="Learn what information Deadline stores, how account and preview data are used, and how you can control saved tasks and preferences.">
     <meta name="theme-color" content="#ffffff">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" type="image/png" sizes="192x192" href="/assets/deadline-icon-192.png">
@@ -13,19 +25,55 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script src="theme.js?v=12"></script>
-    <link rel="stylesheet" href="style.css?v=12">
+    <link rel="stylesheet" href="style.css?v=14">
 </head>
 <body class="settings-page">
-    <main class="settings-container">
+    <main class="settings-container settings-content-container">
         <header class="settings-header">
             <a class="settings-back" href="/settings" aria-label="Back" data-i18n-aria-label="back">
                 <span class="icon icon-chevron-left" aria-hidden="true"></span>
             </a>
             <h1 data-i18n="privacy">Privacy</h1>
         </header>
-        <div class="settings-section settings-page-placeholder" aria-hidden="true"></div>
+        <section class="settings-section settings-page-content" aria-labelledby="privacy-heading">
+            <div class="settings-copy">
+                <span class="settings-copy-icon icon icon-shield-check" aria-hidden="true"></span>
+                <div>
+                    <h2 id="privacy-heading" data-i18n="privacy_heading">Your information, explained</h2>
+                    <p data-i18n="privacy_intro">Deadline uses account information and task data to provide its task-management features.</p>
+                </div>
+            </div>
+            <div class="settings-policy">
+                <article>
+                    <h3 data-i18n="privacy_data_title">Information we store</h3>
+                    <p data-i18n="privacy_data_text">An account may store your email, language preference, tasks, descriptions, categories, dates, and subtask progress.</p>
+                </article>
+                <article>
+                    <h3 data-i18n="privacy_device_title">Information kept on your device</h3>
+                    <p data-i18n="privacy_device_text">Your theme and language choices may be stored locally in your browser. Preview tasks are temporary and are not saved to an account.</p>
+                </article>
+                <article>
+                    <h3 data-i18n="privacy_use_title">How information is used</h3>
+                    <p data-i18n="privacy_use_text">Information is used to authenticate you, save your work, and personalize language and display preferences.</p>
+                </article>
+                <article>
+                    <h3 data-i18n="privacy_control_title">Your choices</h3>
+                    <p data-i18n="privacy_control_text">You can edit or delete saved tasks, sign out, and change theme or language settings at any time.</p>
+                </article>
+            </div>
+            <div class="settings-long-copy">
+                <h3 data-i18n="privacy_preview_title">Preview and saved data</h3>
+                <p data-i18n="privacy_preview_text">Preview data exists for demonstration and temporary testing. It is not a permanent copy of account tasks. Saved account tasks are only changed when you perform an action such as adding, editing, completing, reopening, or deleting one.</p>
+                <h3 data-i18n="privacy_security_title">Account security</h3>
+                <p data-i18n="privacy_security_text">Protect your account by choosing a strong, unique password and signing out from shared devices. Do not share passwords or authentication information with anyone.</p>
+                <h3 data-i18n="privacy_third_party_title">External services</h3>
+                <p data-i18n="privacy_third_party_text">Deadline may load fonts or use browser features needed to deliver the app. Your browser or installed web app may also maintain standard cache and service-worker data so pages and assets can be available reliably.</p>
+                <h3 data-i18n="privacy_changes_title">Updates to this notice</h3>
+                <p data-i18n="privacy_changes_text">This notice may be updated when features or data practices change. Use this page to review the current explanation before relying on the app for sensitive or important information.</p>
+            </div>
+        </section>
     </main>
-    <script src="i18n.js?v=12" defer></script>
+    <script src="i18n.js?v=14" defer></script>
     <script src="pwa.js?v=12" defer></script>
 </body>
 </html>

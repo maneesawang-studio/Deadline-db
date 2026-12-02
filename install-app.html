@@ -4,7 +4,31 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title data-i18n="install_page_title">Deadline - Install app</title>
-    <meta name="robots" content="noindex, nofollow">
+    <meta name="description" data-i18n-content="install_description" content="Install Deadline on desktop or mobile for faster access, a home-screen icon, and an app-like experience.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://dead2line.com/install-app">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" data-i18n-content="og_locale" content="en_US">
+    <meta property="og:site_name" content="Deadline">
+    <meta property="og:title" data-i18n-content="install_page_title" content="Deadline - Install app">
+    <meta property="og:description" data-i18n-content="install_description" content="Install Deadline on desktop or mobile for faster access, a home-screen icon, and an app-like experience.">
+    <meta property="og:url" content="https://dead2line.com/install-app">
+    <meta property="og:image" content="https://dead2line.com/assets/deadline-share.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" data-i18n-content="install_page_title" content="Deadline - Install app">
+    <meta name="twitter:description" data-i18n-content="install_description" content="Install Deadline on desktop or mobile for faster access, a home-screen icon, and an app-like experience.">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Deadline",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web, Android, iOS",
+      "url": "https://dead2line.com/",
+      "description": "A task and deadline manager with subtasks, due dates, themes, and bilingual support.",
+      "offers": {"@type":"Offer","price":"0","priceCurrency":"USD"}
+    }
+    </script>
     <meta name="theme-color" content="#ffffff">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" type="image/png" sizes="192x192" href="/assets/deadline-icon-192.png">
@@ -13,10 +37,10 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script src="theme.js?v=12"></script>
-    <link rel="stylesheet" href="style.css?v=12">
+    <link rel="stylesheet" href="style.css?v=14">
 </head>
 <body class="settings-page">
-    <main class="settings-container">
+    <main class="settings-container settings-content-container">
         <header class="settings-header">
             <a class="settings-back" href="/settings" aria-label="Back" data-i18n-aria-label="back">
                 <span class="icon icon-chevron-left" aria-hidden="true"></span>
@@ -24,6 +48,15 @@
             <h1 data-i18n="install_app">Install app</h1>
         </header>
 
+        <section class="settings-section settings-page-content" aria-labelledby="install-heading">
+            <div class="settings-copy">
+                <span class="settings-copy-icon icon icon-download" aria-hidden="true"></span>
+                <div>
+                    <h2 id="install-heading" data-i18n="install_heading">Keep Deadline close</h2>
+                    <p data-i18n="install_intro">Install Deadline as an app for quicker access from your home screen or app launcher.</p>
+                </div>
+            </div>
+        </section>
         <section class="settings-section" aria-label="Install app" data-i18n-aria-label="install_app">
             <button class="settings-row" id="install-app" type="button">
                 <span class="settings-row-icon" aria-hidden="true">
@@ -33,8 +66,20 @@
                 <span class="icon icon-chevron-right settings-row-arrow" aria-hidden="true"></span>
             </button>
         </section>
+        <section class="settings-section settings-page-content">
+            <div class="settings-long-copy">
+                <h3 data-i18n="install_chrome_title">Chrome, Edge, or another supported desktop browser</h3>
+                <p data-i18n="install_chrome_text">Open Deadline in the browser, use the install button on this page, or look for the install icon in the address bar. You can also open the browser menu and choose Install app or Create shortcut.</p>
+                <h3 data-i18n="install_android_title">Android</h3>
+                <p data-i18n="install_android_text">Open Deadline in Chrome, tap the browser menu, and choose Install app or Add to Home screen. Confirm the prompt if it appears. An installed Deadline shortcut opens the app without a separate account app download.</p>
+                <h3 data-i18n="install_ios_title">iPhone or iPad</h3>
+                <p data-i18n="install_ios_text">Open Deadline in Safari, tap Share, then choose Add to Home Screen. Confirm the name and tap Add. The shortcut appears on the home screen and starts in app-style view.</p>
+                <h3 data-i18n="install_unavailable_title">If install is unavailable</h3>
+                <p data-i18n="install_unavailable_text">The browser may not support installation or the app may already be installed. You can continue using Deadline normally in the browser and check again after opening it over HTTPS.</p>
+            </div>
+        </section>
     </main>
-    <script src="i18n.js?v=12" defer></script>
+    <script src="i18n.js?v=14" defer></script>
     <script src="pwa.js?v=12" defer></script>
 </body>
 </html>

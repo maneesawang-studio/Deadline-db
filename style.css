@@ -1049,6 +1049,10 @@ body.dialog-open {
   margin: 24px auto;
 }
 
+.settings-content-container {
+  width: min(760px, calc(100% - 32px));
+}
+
 .settings-header {
   position: relative;
   display: grid;
@@ -1087,6 +1091,197 @@ body.dialog-open {
 
 .settings-page-placeholder {
   min-height: 120px;
+}
+
+.settings-page-content {
+  padding: 28px;
+}
+
+.settings-copy {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  min-height: 132px;
+  padding: 8px 4px 20px;
+}
+
+.settings-copy-icon {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 0px;
+  background: var(--accent-surface-color);
+  color: var(--accent-text-color);
+}
+
+.settings-copy h2 {
+  margin: 0 0 8px;
+  font-size: 24px;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.settings-copy p,
+.settings-feature p,
+.settings-policy p,
+.settings-faq-item p {
+  color: var(--text-subheader-color);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.settings-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 0;
+  padding: 18px 0 22px;
+  border-top: 1px solid var(--separator-color);
+}
+
+.settings-feature {
+  min-width: 0;
+  min-height: 176px;
+  display: flex;
+  flex-direction: column;
+  padding: 18px;
+  border: 1px solid var(--separator-color);
+  border-radius: 18px;
+  background: var(--body-color);
+}
+
+.settings-feature > .icon {
+  color: var(--color-blue);
+}
+
+.settings-feature h3 {
+  margin: 14px 0 6px;
+  font-size: 15px;
+}
+
+.settings-feature p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.settings-detail-grid {
+  display: grid;
+  gap: 8px;
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--separator-color);
+}
+
+.settings-detail-link {
+  min-height: 64px;
+  display: grid;
+  grid-template-columns: 24px 1fr 16px;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 16px;
+  color: var(--text-header-color);
+  text-decoration: none;
+}
+
+.settings-detail-link:hover {
+  background: var(--surface-hover-color);
+}
+
+.settings-detail-link strong,
+.settings-detail-link small {
+  display: block;
+}
+
+.settings-detail-link small {
+  margin-top: 3px;
+  color: var(--text-subheader-color);
+}
+
+.settings-faq-item {
+  border-bottom: 1px solid var(--separator-color);
+}
+
+.settings-faq-item:last-child {
+  border-bottom: 0;
+}
+
+.settings-faq-item summary {
+  min-height: 58px;
+  display: flex;
+  align-items: center;
+  padding: 14px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+.settings-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.settings-faq-item summary::after {
+  content: "+";
+  margin-left: auto;
+  color: var(--text-subheader-color);
+  font-size: 20px;
+  font-weight: 400;
+}
+
+.settings-faq-item[open] summary::after {
+  content: "-";
+}
+
+.settings-faq-item p {
+  margin: -2px 20px 16px;
+}
+
+.settings-policy {
+  display: grid;
+  gap: 0;
+  margin-top: 18px;
+  padding-top: 4px;
+  border-top: 1px solid var(--separator-color);
+}
+
+.settings-policy article {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--separator-color);
+}
+
+.settings-policy article:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.settings-policy h3 {
+  margin: 0 0 4px;
+  font-size: 15px;
+}
+
+.settings-long-copy {
+  margin-top: 20px;
+  padding: 22px 0 0;
+  border-top: 1px solid var(--separator-color);
+}
+
+.settings-long-copy h3 {
+  margin: 18px 0 6px;
+  font-size: 15px;
+}
+
+.settings-long-copy h3:first-child {
+  margin-top: 0;
+}
+
+.settings-long-copy p {
+  color: var(--text-subheader-color);
+  font-size: 14px;
+  line-height: 1.75;
+  margin: 0;
 }
 
 .settings-account-content {
@@ -1440,6 +1635,36 @@ body.dialog-open {
   .settings-container {
     width: calc(100% - 32px);
     margin: 28px auto;
+  }
+
+  .settings-feature-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .settings-page-content {
+    padding: 20px;
+  }
+
+  .settings-copy {
+    grid-template-columns: 44px minmax(0, 1fr);
+    min-height: 112px;
+  }
+
+  .settings-copy-icon {
+    width: 44px;
+    height: 44px;
+  }
+
+  .settings-copy h2 {
+    font-size: 20px;
+  }
+
+  .settings-feature {
+    min-height: 0;
+  }
+
+  .settings-long-copy {
+    column-count: 1;
   }
 
   .task-feedback,

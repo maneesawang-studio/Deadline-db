@@ -4,7 +4,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title data-i18n="contact_page_title">Deadline - Contact</title>
-    <meta name="robots" content="noindex, nofollow">
+    <meta name="description" data-i18n-content="contact_description" content="Find help and useful support resources for Deadline account, privacy, and installation questions.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://dead2line.com/contact">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" data-i18n-content="og_locale" content="en_US">
+    <meta property="og:site_name" content="Deadline">
+    <meta property="og:title" data-i18n-content="contact_page_title" content="Deadline - Contact">
+    <meta property="og:description" data-i18n-content="contact_description" content="Find help and useful support resources for Deadline account, privacy, and installation questions.">
+    <meta property="og:url" content="https://dead2line.com/contact">
+    <meta property="og:image" content="https://dead2line.com/assets/deadline-share.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" data-i18n-content="contact_page_title" content="Deadline - Contact">
+    <meta name="twitter:description" data-i18n-content="contact_description" content="Find help and useful support resources for Deadline account, privacy, and installation questions.">
     <meta name="theme-color" content="#ffffff">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" type="image/png" sizes="192x192" href="/assets/deadline-icon-192.png">
@@ -13,19 +25,53 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script src="theme.js?v=12"></script>
-    <link rel="stylesheet" href="style.css?v=12">
+    <link rel="stylesheet" href="style.css?v=14">
 </head>
 <body class="settings-page">
-    <main class="settings-container">
+    <main class="settings-container settings-content-container">
         <header class="settings-header">
             <a class="settings-back" href="/settings" aria-label="Back" data-i18n-aria-label="back">
                 <span class="icon icon-chevron-left" aria-hidden="true"></span>
             </a>
             <h1 data-i18n="contact">Contact</h1>
         </header>
-        <div class="settings-section settings-page-placeholder" aria-hidden="true"></div>
+        <section class="settings-section settings-page-content" aria-labelledby="contact-heading">
+            <div class="settings-copy">
+                <span class="settings-copy-icon icon icon-message-square" aria-hidden="true"></span>
+                <div>
+                    <h2 id="contact-heading" data-i18n="contact_heading">Need help?</h2>
+                    <p data-i18n="contact_intro">For account issues or app feedback, include a short description and the device or browser you are using.</p>
+                </div>
+            </div>
+            <div class="settings-detail-grid">
+                <a class="settings-detail-link" href="/faq">
+                    <span class="icon icon-circle-help" aria-hidden="true"></span>
+                    <span>
+                        <strong data-i18n="contact_faq_title">Browse FAQ</strong>
+                        <small data-i18n="contact_faq_text">Find answers to common questions.</small>
+                    </span>
+                    <span class="icon icon-chevron-right" aria-hidden="true"></span>
+                </a>
+                <a class="settings-detail-link" href="/privacy">
+                    <span class="icon icon-shield-check" aria-hidden="true"></span>
+                    <span>
+                        <strong data-i18n="contact_privacy_title">Privacy questions</strong>
+                        <small data-i18n="contact_privacy_text">Learn how Deadline handles your data.</small>
+                    </span>
+                    <span class="icon icon-chevron-right" aria-hidden="true"></span>
+                </a>
+            </div>
+            <div class="settings-long-copy">
+                <h3 data-i18n="contact_before_title">Before requesting help</h3>
+                <p data-i18n="contact_before_text">Refresh the page and check your internet connection. If a task does not save, confirm that you are signed in and try again. Preview mode only keeps changes temporarily until you create or sign in to an account.</p>
+                <h3 data-i18n="contact_report_title">What to include in a report</h3>
+                <p data-i18n="contact_report_text">Describe what happened, what you expected, and the exact steps that reproduced the issue. Include the browser name and version, device type, and page URL. Remove passwords or private task details before sharing any screenshot or report.</p>
+                <h3 data-i18n="contact_topics_title">Common support topics</h3>
+                <p data-i18n="contact_topics_text">Account sign-in, password and email issues, missing tasks, task deletion, language settings, theme settings, installation prompts, preview mode, and browser compatibility are the main areas covered by these resources.</p>
+            </div>
+        </section>
     </main>
-    <script src="i18n.js?v=12" defer></script>
+    <script src="i18n.js?v=14" defer></script>
     <script src="pwa.js?v=12" defer></script>
 </body>
 </html>
