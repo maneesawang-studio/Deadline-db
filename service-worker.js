@@ -22,6 +22,8 @@ const APP_SHELL = [
   "/assets/deadline-share.png",
   "/assets/Deadline-black.png",
   "/assets/Deadline-white.png",
+  "/assets/icons/bell.svg",
+  "/assets/icons/calendar.svg",
   "/assets/icons/settings.svg",
   "/assets/icons/search.svg",
   "/assets/icons/arrow-down-wide-narrow.svg",

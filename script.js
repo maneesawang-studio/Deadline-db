@@ -25,18 +25,57 @@ const categoryTranslationKeys = {
 };
 
 function createPreviewTasks() {
+  const dateAfterDays = (days) => {
+    const date = new Date();
+    date.setDate(date.getDate() + days);
+    return [
+      date.getFullYear(),
+      String(date.getMonth() + 1).padStart(2, "0"),
+      String(date.getDate()).padStart(2, "0"),
+    ].join("-");
+  };
+
   return [
     {
-      id: "preview-task",
+      id: "preview-task-2-days",
       title: i18n.t("preview_task_title"),
       description: i18n.t("preview_task_description"),
       category: "Study",
-      dueDate: "2026-12-06",
-      followUpDate: null,
+      dueDate: dateAfterDays(2),
+      followUpDate: dateAfterDays(1),
       status: "in_progress",
       subtasks: [
         { id: "preview-subtask-1", title: i18n.t("preview_subtask_plan"), completed: true },
         { id: "preview-subtask-2", title: i18n.t("preview_subtask_dashboard"), completed: false },
+        { id: "preview-subtask-3", title: i18n.t("preview_subtask_test"), completed: false },
+      ],
+    },
+    {
+      id: "preview-task-6-days",
+      title: i18n.t("preview_task_6_days"),
+      description: i18n.t("preview_task_6_days_description"),
+      category: "Jobs",
+      dueDate: dateAfterDays(6),
+      followUpDate: dateAfterDays(3),
+      status: "in_progress",
+      subtasks: [
+        { id: "preview-launch-subtask-1", title: i18n.t("preview_subtask_assets"), completed: true },
+        { id: "preview-launch-subtask-2", title: i18n.t("preview_subtask_schedule"), completed: false },
+        { id: "preview-launch-subtask-3", title: i18n.t("preview_subtask_announce"), completed: false },
+      ],
+    },
+    {
+      id: "preview-task-14-days",
+      title: i18n.t("preview_task_14_days"),
+      description: i18n.t("preview_task_14_days_description"),
+      category: "Finance",
+      dueDate: dateAfterDays(14),
+      followUpDate: dateAfterDays(7),
+      status: "in_progress",
+      subtasks: [
+        { id: "preview-budget-subtask-1", title: i18n.t("preview_subtask_expenses"), completed: false },
+        { id: "preview-budget-subtask-2", title: i18n.t("preview_subtask_draft"), completed: false },
+        { id: "preview-budget-subtask-3", title: i18n.t("preview_subtask_review"), completed: false },
       ],
     },
   ];
@@ -123,7 +162,7 @@ function formatDate(date) {
   if (!date) return "";
   return new Date(`${date}T00:00:00`).toLocaleDateString(i18n.getLocale(), {
     year: "numeric",
-    month: "short",
+    month: "long",
     day: "numeric",
   });
 }
@@ -137,6 +176,17 @@ function createTag(text) {
   const tag = document.createElement("span");
   tag.className = "task-tag";
   tag.textContent = text;
+  return tag;
+}
+
+function createDateTag(date, iconName = "calendar", label = "") {
+  const tag = document.createElement("span");
+  tag.className = "task-tag task-date-tag";
+  const icon = document.createElement("span");
+  icon.className = `icon icon-${iconName}`;
+  icon.setAttribute("aria-hidden", "true");
+  const text = label ? `${label} ${formatDate(date)}` : formatDate(date);
+  tag.append(icon, document.createTextNode(text));
   return tag;
 }
 
@@ -190,22 +240,24 @@ function renderTask(task) {
       : i18n.t("days_left");
   badge.append(daysLabel);
 
-  const content = document.createElement("div");
-  content.className = "task-content";
   const header = document.createElement("div");
   header.className = "task-header";
   const tagStack = document.createElement("div");
   tagStack.className = "task-tag-stack";
+  const badgeState = ["urgent", "warning", "normal"].find((state) =>
+    badge.classList.contains(state),
+  );
+  if (badgeState) tagStack.classList.add(badgeState);
   const tags = document.createElement("div");
   tags.className = "task-tags";
   if (task.dueDate) {
-    tags.append(createTag(`${i18n.t("deadline_label")} ${formatDate(task.dueDate)}`));
+    tags.append(createDateTag(task.dueDate));
   }
   tags.append(createTag(categoryLabel(task.category)));
   tagStack.append(tags);
   if (task.followUpDate) {
     tagStack.append(
-      createTag(`${i18n.t("follow_up_label")} ${formatDate(task.followUpDate)}`),
+      createDateTag(task.followUpDate, "bell", i18n.t("follow_up_label")),
     );
   }
 
@@ -244,7 +296,12 @@ function renderTask(task) {
     description.textContent = task.description;
     textGroup.append(description);
   }
-  content.append(header, textGroup);
+  const headerRow = document.createElement("div");
+  headerRow.className = "task-header-row";
+  headerRow.append(badge, header);
+  const content = document.createElement("div");
+  content.className = "task-content";
+  content.append(textGroup);
 
   if (task.subtasks.length > 0) {
     const progress = document.createElement("section");
@@ -270,7 +327,7 @@ function renderTask(task) {
     content.append(progress);
   }
 
-  item.append(badge, content);
+  item.append(headerRow, content);
   return item;
 }
 

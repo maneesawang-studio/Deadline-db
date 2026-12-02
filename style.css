@@ -7,6 +7,12 @@
 
   --color-red: #ff002e;
   --color-urgent: #dc2626;
+  --days-urgent-bg: #ffeaea;
+  --days-urgent-text: #dc2626;
+  --days-warning-bg: #ffebe0;
+  --days-warning-text: #ff5900;
+  --days-normal-bg: #e8f6ff;
+  --days-normal-text: #0099ff;
   --color-green: #00AF2C;
   --color-blue: #0099ff;
   --color-orange: #ff9100;
@@ -43,6 +49,12 @@
   --color-black: #f5f5f5;
   --color-light-gray: #202020;
   --color-gray: #a0a0a0;
+  --days-urgent-bg: #190d0d;
+  --days-urgent-text: #dc2626;
+  --days-warning-bg: #221108;
+  --days-warning-text: #ff5900;
+  --days-normal-bg: #0b1216;
+  --days-normal-text: #0099ff;
   --text-header-color: #f5f5f5;
   --text-subheader-color: #a0a0a0;
   --body-color: #080808;
@@ -81,6 +93,7 @@ html,
 body {
   touch-action: pan-x pan-y pinch-zoom;
   -webkit-text-size-adjust: 100%;
+  margin-bottom: 80px;
 }
 
 html {
@@ -125,6 +138,14 @@ body.dialog-open {
 
 .icon-search {
   --icon-url: url("assets/icons/search.svg");
+}
+
+.icon-calendar {
+  --icon-url: url("assets/icons/calendar.svg");
+}
+
+.icon-bell {
+  --icon-url: url("assets/icons/bell.svg");
 }
 
 .icon-arrow-down-wide-narrow {
@@ -516,30 +537,39 @@ body.dialog-open {
 
 /* กล่องหลักครอบรายการทั้งหมด */
 .task-list {
-  background-color: var(--surface-color);
-  border-radius: 24px;
-  box-shadow: var(--box-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background-color: transparent;
+  border-radius: 0;
+  box-shadow: none;
   overflow: visible;
 }
 
 /* แต่ละรายการงาน */
 .task-item {
   display: flex;
-  align-items: flex-start;
-  padding: 12px 12px 24px 12px;
-  gap: 16px;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+  padding: 16px;
+  background-color: var(--surface-raised-color);
+  border-radius: 24px;
+  box-shadow: var(--box-shadow);
 }
 
-/* เส้นคั่นแนวนอนระหว่างรายการ (เว้นรายการสุดท้าย) */
-.task-item:not(:last-child) {
-  padding-bottom: 0;
+.task-header-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  min-width: 0;
 }
 
 /* 1. ฝั่งซ้าย: กล่องบอกจำนวนวัน */
 .days-badge {
-  width: 72px;
-  height: 72px;
-  border-radius: 16px;
+  width: 80px;
+  height: 80px;
+  border-radius: 12px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -548,32 +578,32 @@ body.dialog-open {
 }
 
 .days-num {
-  font-size: 20px;
+  font-size: 32px;
   font-weight: 700;
   line-height: 1.1;
 }
 
 .days-text {
-  font-size: 12px;
-  font-weight: 500;
+  font-size: 13px;
+  font-weight: 400;
   margin-top: 2px;
   text-align: center;
 }
 
 /* สีสถานะวันคงเหลือ 3 ระดับ */
 .days-badge.urgent {
-  background-color: var(--color-urgent);
-  color: #fff;
+  background-color: var(--days-urgent-bg);
+  color: var(--days-urgent-text);
 }
 
 .days-badge.warning {
-  background-color: var(--color-orange);
-  color: #fff;
+  background-color: var(--days-warning-bg);
+  color: var(--days-warning-text);
 }
 
 .days-badge.normal {
-  background-color: var(--accent-surface-color);
-  color: var(--accent-text-color);
+  background-color: var(--days-normal-bg);
+  color: var(--days-normal-text);
 }
 
 .days-badge.completed {
@@ -586,24 +616,19 @@ body.dialog-open {
   height: 22px;
 }
 
-/* 2. ตรงกลาง: เนื้อหางาน */
-.task-content {
-  flex: 1; /* ขยายเต็มพื้นที่ว่างตรงกลาง */
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  min-width: 0;
-}
-
-.task-item:not(:last-child) .task-content {
-  padding-bottom: 24px;
-  border-bottom: 1px solid var(--separator-color);
-}
-
 .task-header {
+  flex: 1;
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
+  min-width: 0;
+}
+
+.task-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
 }
 
 .task-tag-stack {
@@ -629,11 +654,36 @@ body.dialog-open {
   background-color: var(--surface-subtle-color);
   color: var(--text-header-color);
   font-size: 12px;
-  font-weight: 500;
+  font-weight: 400;
   height: 24px;
   padding: 0 8px;
-  border-radius: 50px;
+  border-radius:8px;
   white-space: nowrap;
+}
+
+.task-date-tag {
+  gap: 6px;
+  font-weight: 400;
+}
+
+.task-date-tag .icon {
+  width: 14px;
+  height: 14px;
+}
+
+.task-tag-stack.urgent .task-tag {
+  background-color: var(--days-urgent-bg);
+  color: var(--days-urgent-text);
+}
+
+.task-tag-stack.warning .task-tag {
+  background-color: var(--days-warning-bg);
+  color: var(--days-warning-text);
+}
+
+.task-tag-stack.normal .task-tag {
+  background-color: var(--days-normal-bg);
+  color: var(--days-normal-text);
 }
 
 .task-title {
@@ -1314,6 +1364,11 @@ body.dialog-open {
   color: var(--text-header-color);
 }
 
+[data-theme="dark"] .tab-btn.active {
+  background-color: #080808;
+  color: #0099ff;
+}
+
 [data-theme="dark"] .more-btn:hover {
   background-color: var(--surface-hover-color);
 }
@@ -1335,8 +1390,51 @@ body.dialog-open {
   }
 
   .days-badge {
-    width: 66px;
-    height: 66px;
+    width: 68px;
+    height: 68px;
+  }
+
+  .days-badge.urgent,
+  .days-badge.warning,
+  .days-badge.normal {
+    width: 68px;
+    height: 68px;
+  }
+
+  .days-badge.urgent .days-num,
+  .days-badge.warning .days-num,
+  .days-badge.normal .days-num {
+    font-size: 24px;
+  }
+
+  .days-badge.urgent .days-text,
+  .days-badge.warning .days-text,
+  .days-badge.normal .days-text {
+    font-size: 13px;
+  }
+
+  .task-item {
+    gap: 12px;
+    padding: 12px;
+    border-radius: 24px;
+  }
+
+  .task-header-row {
+    gap: 12px;
+  }
+
+  .task-content {
+    gap: 12px;
+  }
+
+  .task-tags {
+    flex-wrap: wrap;
+  }
+
+
+  .more-btn {
+    width: 38px;
+    height: 38px;
   }
 
   input,
