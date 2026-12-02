@@ -1,4 +1,4 @@
-const CACHE_NAME = "deadline-shell-v12";
+const CACHE_NAME = "deadline-shell-v14";
 const APP_SHELL = [
   "/",
   "/index.html",
@@ -70,26 +70,40 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
+  // 1. สำหรับการเปิดหน้าเว็บ (HTML) วิ่งไปดึงจากเน็ตก่อน ถ้าไม่มีเน็ตค่อยดึงจาก Cache
   if (request.mode === "navigate") {
     event.respondWith(
-      fetch(request).catch(() => caches.match(request).then((cached) => cached || caches.match("/index.html")))
+      fetch(request)
+        .then((response) => {
+          if (!response.ok) {
+            throw new Error(`Navigation request failed: ${response.status}`);
+          }
+
+          const responseCopy = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(request, responseCopy));
+          return response;
+        })
+        .catch(() => caches.match(request).then((cached) => cached || caches.match("/index.html")))
     );
     return;
   }
 
+  // 2. สำหรับไฟล์ CSS, JS และรูปภาพ: วิ่งไปดึงไฟล์ใหม่ล่าสุดจาก Cloudflare ก่อนเสมอ
   event.respondWith(
-    caches.match(request).then((cached) => {
-      if (cached) {
-        return cached;
-      }
-
-      return fetch(request).then((response) => {
+    fetch(request)
+      .then((response) => {
+        // ถ้าโหลดสำเร็จ ให้นำไฟล์ใหม่ไปอัปเดตทับใน Cache ทันที
         if (response.ok) {
           const responseCopy = response.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(request, responseCopy));
+        } else {
+          throw new Error(`Asset request failed: ${response.status}`);
         }
         return response;
-      });
-    })
+      })
+      .catch(() => {
+        // ถ้าไม่มีอินเทอร์เน็ต ค่อยดึงไฟล์สำรองจาก Cache มาแสดง
+        return caches.match(request);
+      })
   );
 });
