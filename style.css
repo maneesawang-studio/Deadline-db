@@ -629,7 +629,6 @@ body.dialog-open {
   flex-direction: column;
   gap: 24px;
   min-width: 0;
-  margin-left: 96px;
 }
 
 .task-tag-stack {
@@ -1472,7 +1471,6 @@ body.dialog-open {
 
   .task-content {
     gap: 12px;
-    margin-left: 80px; /* ปรับระยะห่างซ้ายของเนื้อหาให้พอดีกับกล่องวัน */
   }
 
   .task-tags {
