@@ -190,7 +190,7 @@ window.addEventListener("app-language-change", updateLanguageDisplay);
 updateLanguageDisplay();
 
 menuButton.addEventListener("click", () => {
-  window.location.href = "dashboard.html";
+  window.location.href = "/dashboard.html";
 });
 
 signOutButton.addEventListener("click", async () => {
@@ -205,7 +205,7 @@ signOutButton.addEventListener("click", async () => {
     });
     if (!response.ok) throw new Error(i18n.t("sign_out_failed"));
     showFeedback(i18n.t("sign_out_success"));
-    window.setTimeout(() => window.location.replace("index.html"), 1400);
+    window.setTimeout(() => window.location.replace("/index.html"), 1400);
   } catch (error) {
     signOutButton.disabled = false;
     showFeedback(

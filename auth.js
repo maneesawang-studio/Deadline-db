@@ -25,7 +25,7 @@ async function request(path, options) {
 async function redirectIfLoggedIn() {
   try {
     await request("/api/auth/me");
-    window.location.replace("dashboard.html");
+    window.location.replace("/dashboard.html");
   } catch {
     // Stay on sign-in/sign-up page.
   }
@@ -80,7 +80,7 @@ form.addEventListener("submit", async (event) => {
         ...(authMode === "register" ? { confirmPassword: confirmPassword.value } : {}),
       }),
     });
-    window.location.replace("dashboard.html");
+    window.location.replace("/dashboard.html");
   } catch (error) {
     feedback.textContent = error instanceof Error
       ? i18n.error(error.message)
