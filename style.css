@@ -13,6 +13,8 @@
   --days-warning-text: #ff5900;
   --days-normal-bg: #e8f6ff;
   --days-normal-text: #0099ff;
+  --days-completed-bg: #eeffe8;
+  --days-completed-text: #00AF2C;
   --color-green: #00AF2C;
   --color-blue: #0099ff;
   --color-orange: #ff9100;
@@ -607,8 +609,8 @@ body.dialog-open {
 }
 
 .days-badge.completed {
-  background-color: var(--color-green);
-  color: #fff;
+  background-color: var(--days-completed-bg);
+  color: var(--days-completed-text);
 }
 
 .days-complete-icon {
@@ -687,8 +689,8 @@ body.dialog-open {
 }
 
 .task-tag-stack.completed .task-tag {
-  background-color: var(--color-green);
-  color: #fff;
+  background-color: var(--days-completed-bg);
+  color: var(--days-completed-text);
 }
 
 .task-title {
