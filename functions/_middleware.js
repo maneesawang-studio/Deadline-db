@@ -10,7 +10,12 @@ export async function onRequest({ request, next }) {
     return next();
   }
 
+  if (url.pathname === "/service-worker.js") {
+    return next();
+  }
+
   url.hostname = CANONICAL_HOST;
   url.protocol = "https:";
-  return Response.redirect(url.toString(), 308);
+  const status = request.method === "GET" || request.method === "HEAD" ? 301 : 308;
+  return Response.redirect(url.toString(), status);
 }

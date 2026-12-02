@@ -1,4 +1,11 @@
 const CACHE_NAME = "deadline-shell-v21";
+const CANONICAL_HOST = "dead2line.com";
+const hostname = self.location.hostname;
+const isAliasOrigin =
+  hostname === "www.dead2line.com" ||
+  hostname === "deadline-db.pages.dev" ||
+  hostname.endsWith(".deadline-db.pages.dev");
+
 const APP_SHELL = [
   "/",
   "/dashboard",
@@ -46,12 +53,41 @@ const APP_SHELL = [
 ];
 
 self.addEventListener("install", (event) => {
+  if (isAliasOrigin) {
+    event.waitUntil(self.skipWaiting());
+    return;
+  }
+
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL)).then(() => self.skipWaiting())
   );
 });
 
 self.addEventListener("activate", (event) => {
+  if (isAliasOrigin) {
+    event.waitUntil(
+      (async () => {
+        const clients = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+        const cacheNames = await caches.keys();
+        await Promise.all(
+          cacheNames
+            .filter((cacheName) => cacheName.startsWith("deadline-shell-"))
+            .map((cacheName) => caches.delete(cacheName))
+        );
+        await self.registration.unregister();
+        await Promise.allSettled(
+          clients.map((client) => {
+            const url = new URL(client.url);
+            url.hostname = CANONICAL_HOST;
+            url.protocol = "https:";
+            return client.navigate(url.toString());
+          })
+        );
+      })()
+    );
+    return;
+  }
+
   event.waitUntil(
     caches.keys().then((cacheNames) =>
       Promise.all(
@@ -65,6 +101,18 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("fetch", (event) => {
   const { request } = event;
+  if (isAliasOrigin) {
+    if (request.method !== "GET" && request.method !== "HEAD") {
+      return;
+    }
+
+    const aliasUrl = new URL(request.url);
+    aliasUrl.hostname = CANONICAL_HOST;
+    aliasUrl.protocol = "https:";
+    event.respondWith(Response.redirect(aliasUrl.toString(), 301));
+    return;
+  }
+
   const url = new URL(request.url);
 
   if (request.method !== "GET" || url.origin !== self.location.origin || url.pathname.startsWith("/api/")) {
