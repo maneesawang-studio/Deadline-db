@@ -1,10 +1,12 @@
 const CANONICAL_HOST = "dead2line.com";
-const ALIAS_HOSTS = new Set(["www.dead2line.com", "deadline-db.pages.dev"]);
 
 export async function onRequest({ request, next }) {
   const url = new URL(request.url);
+  const isPagesDomain =
+    url.hostname === "deadline-db.pages.dev" ||
+    url.hostname.endsWith(".deadline-db.pages.dev");
 
-  if (!ALIAS_HOSTS.has(url.hostname)) {
+  if (url.hostname !== "www.dead2line.com" && !isPagesDomain) {
     return next();
   }
 
