@@ -629,7 +629,6 @@ body.dialog-open {
   flex-direction: column;
   gap: 24px;
   min-width: 0;
-  margin-left: 16px;
 }
 
 .task-tag-stack {
@@ -1434,7 +1433,6 @@ body.dialog-open {
 
   .task-content {
     gap: 12px;
-    margin-left: 12px;
   }
 
   .task-tags {
@@ -1455,7 +1453,7 @@ body.dialog-open {
   .task-dialog textarea,
   .task-dialog select,
   .auth-card input {
-    font-size: 16px;
+    font-size: 14px;
   }
 
   .task-dialog,
