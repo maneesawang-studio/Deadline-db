@@ -614,6 +614,7 @@ body.dialog-open {
 }
 
 .days-complete-icon {
+  --icon-url: url("assets/icons/check-bold.svg");
   width: 32px;
   height: 32px;
 }
