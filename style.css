@@ -57,6 +57,8 @@
   --days-warning-text: #ff5900;
   --days-normal-bg: #080808;
   --days-normal-text: #0099ff;
+  --days-completed-bg: #09190D;
+  --days-completed-text: #00AF2C;
   --text-header-color: #f5f5f5;
   --text-subheader-color: #a0a0a0;
   --body-color: #080808;
