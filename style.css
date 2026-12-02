@@ -873,6 +873,42 @@ body.dialog-open {
   margin-bottom: 12px;
 }
 
+.task-dialog-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.task-dialog-heading h2 {
+  margin: 0;
+}
+
+.task-dialog button.task-dialog-close {
+  display: grid;
+  place-items: center;
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-header-color);
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.task-dialog button.task-dialog-close:hover {
+  background: var(--surface-hover-color);
+}
+
+.task-dialog button.task-dialog-close:focus-visible {
+  outline: 2px solid var(--accent-foreground-color);
+  outline-offset: 2px;
+}
+
 .task-dialog.confirmation-dialog {
   width: min(420px, calc(100% - 32px));
   max-width: 420px;
@@ -1818,6 +1854,10 @@ body.dialog-open {
   .task-dialog h2 {
     margin: 4px 0 8px;
     font-size: 21px;
+  }
+
+  .task-dialog-heading h2 {
+    margin: 0;
   }
 
   .task-dialog label {

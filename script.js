@@ -433,6 +433,7 @@ function openTaskDialog(task) {
 }
 
 document.querySelector("#add-task").addEventListener("click", () => openTaskDialog());
+document.querySelector("#close-task-dialog").addEventListener("click", () => taskDialog.close());
 document.querySelector("#cancel-task").addEventListener("click", () => taskDialog.close());
 taskDialog.addEventListener("close", () => {
   document.body.classList.remove("dialog-open");
