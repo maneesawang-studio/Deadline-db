@@ -137,8 +137,11 @@ git remote -v
 7. บันทึกการตั้งค่า
 8. กลับไปที่ **Deployments** แล้วกด redeploy เวอร์ชันล่าสุด
 
-ถ้า Deploy สำเร็จ Cloudflare จะให้ URL เช่น
-`https://deadline-dashboard.pages.dev`
+โปรเจกต์ Cloudflare Pages ใช้ชื่อ `deadline-db` โดเมน
+`www.dead2line.com` และ `deadline-db.pages.dev` จะเปลี่ยนเส้นทางไป
+`https://dead2line.com` เพื่อให้ทุกคนใช้โดเมนและ session เดียวกัน
+URL ที่มีรหัส deployment เช่น `https://<hash>.deadline-db.pages.dev`
+เป็น URL ของ deployment รอบนั้น และไม่ได้เปลี่ยนไปตาม production รอบใหม่
 
 เปิด URL ด้วยโปรโตคอล HTTPS จากนั้นหน้าเว็บควรโหลดงานจาก `/api/tasks`
 
