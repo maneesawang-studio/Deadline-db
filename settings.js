@@ -190,7 +190,7 @@ window.addEventListener("app-language-change", updateLanguageDisplay);
 updateLanguageDisplay();
 
 menuButton.addEventListener("click", () => {
-  window.location.href = "/dashboard.html";
+  window.location.href = "/dashboard";
 });
 
 signOutButton.addEventListener("click", async () => {

@@ -28,7 +28,7 @@ async function redirectIfLoggedIn() {
     const response = await fetch("/api/auth/me");
     if (response.ok) {
       isLoggedIn = true;
-      window.location.replace("/dashboard.html");
+      window.location.replace("/dashboard");
       return;
     }
 
@@ -91,7 +91,7 @@ form.addEventListener("submit", async (event) => {
         ...(authMode === "register" ? { confirmPassword: confirmPassword.value } : {}),
       }),
     });
-    window.location.replace("/dashboard.html");
+    window.location.replace("/dashboard");
   } catch (error) {
     feedback.textContent = error instanceof Error
       ? i18n.error(error.message)

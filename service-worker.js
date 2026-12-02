@@ -1,15 +1,13 @@
-const CACHE_NAME = "deadline-shell-v16";
+const CACHE_NAME = "deadline-shell-v17";
 const APP_SHELL = [
   "/",
-  "/index.html",
-  "/404.html",
-  "/dashboard.html",
-  "/settings.html",
-  "/install-app.html",
-  "/about.html",
-  "/contact.html",
-  "/faq.html",
-  "/privacy.html",
+  "/dashboard",
+  "/settings",
+  "/install-app",
+  "/about",
+  "/contact",
+  "/faq",
+  "/privacy",
   "/style.css",
   "/auth.js",
   "/script.js",
@@ -87,7 +85,7 @@ self.addEventListener("fetch", (event) => {
           caches.open(CACHE_NAME).then((cache) => cache.put(request, responseCopy));
           return response;
         })
-        .catch(() => caches.match(request).then((cached) => cached || caches.match("/index.html")))
+        .catch(() => caches.match(request).then((cached) => cached || caches.match("/")))
     );
     return;
   }
