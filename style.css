@@ -911,6 +911,14 @@ body.dialog-open {
   padding: 16px;
 }
 
+.auth-page > .navbar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 100;
+}
+
 .auth-card {
   width: min(420px, 100%);
   display: grid;
@@ -919,10 +927,6 @@ body.dialog-open {
   border-radius: 24px;
   background: var(--surface-raised-color);
   box-shadow: 0 12px 40px rgba(15, 23, 42, 0.12);
-}
-
-.auth-logo {
-  justify-self: start;
 }
 
 .auth-tabs {
