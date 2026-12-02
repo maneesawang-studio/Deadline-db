@@ -1,2 +1,3 @@
 https://www.dead2line.com/* https://dead2line.com/:splat 301
-/index.html / 308
+/ /dashboard 302
+/login /index.html 200 308
