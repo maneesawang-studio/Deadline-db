@@ -607,8 +607,8 @@ body.dialog-open {
 }
 
 .days-badge.completed {
-  background-color: var(--color-green);
-  color: #fff;
+  background-color: var(--days-normal-bg);
+  color: var(--days-normal-text);
 }
 
 .days-complete-icon {
