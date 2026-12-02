@@ -703,6 +703,8 @@ body.dialog-open {
 .task-subtitle {
   font-size: 14px;
   color: var(--text-subheader-color);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 /* รายการความคืบหน้าย่อย */
