@@ -1466,9 +1466,7 @@ body.dialog-open {
     height: 24px;
   }
 
-  .days-badge.urgent .days-text,
-  .days-badge.warning .days-text,
-  .days-badge.normal .days-text {
+  .days-text {
     font-size: 13px;
   }
 
