@@ -13,7 +13,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script src="theme.js?v=12"></script>
-    <link rel="stylesheet" href="style.css?v=23">
+    <link rel="stylesheet" href="style.css?v=25">
 </head>
 <body class="body">
     <nav class="navbar">
@@ -98,7 +98,7 @@
     <p class="task-feedback" id="task-feedback" role="status" aria-atomic="true" hidden></p>
     </main>
 
-    <dialog class="task-dialog" id="task-dialog">
+    <dialog class="task-dialog" id="task-dialog" autofocus>
         <form id="task-form">
             <h2 id="task-dialog-title" data-i18n="task_add">Add task</h2>
             <input id="task-id" type="hidden">
@@ -137,7 +137,7 @@
             </div>
         </form>
     </dialog>
-    <dialog class="task-dialog confirmation-dialog" id="delete-confirmation-dialog" aria-labelledby="delete-confirmation-title" aria-describedby="delete-confirmation-message">
+    <dialog class="task-dialog confirmation-dialog" id="delete-confirmation-dialog" aria-labelledby="delete-confirmation-title" aria-describedby="delete-confirmation-message" autofocus>
         <form method="dialog">
             <h2 id="delete-confirmation-title" data-i18n="task_delete_heading">Delete this task?</h2>
             <p id="delete-confirmation-message"></p>

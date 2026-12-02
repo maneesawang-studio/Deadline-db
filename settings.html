@@ -13,7 +13,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script src="theme.js?v=12"></script>
-    <link rel="stylesheet" href="style.css?v=14">
+    <link rel="stylesheet" href="style.css?v=16">
 </head>
 <body class="settings-page">
     <nav class="navbar">
@@ -106,7 +106,7 @@
 
     <p class="settings-feedback" id="settings-feedback" role="status" aria-atomic="true" hidden></p>
 
-    <dialog class="task-dialog confirmation-dialog" id="signout-confirmation-dialog" aria-labelledby="signout-confirmation-title" aria-describedby="signout-confirmation-message">
+    <dialog class="task-dialog confirmation-dialog" id="signout-confirmation-dialog" aria-labelledby="signout-confirmation-title" aria-describedby="signout-confirmation-message" autofocus>
         <form method="dialog">
             <h2 id="signout-confirmation-title" data-i18n="sign_out_heading">Sign out?</h2>
             <p id="signout-confirmation-message"></p>
@@ -117,7 +117,7 @@
         </form>
     </dialog>
 
-    <dialog class="task-dialog" id="language-dialog" aria-labelledby="language-dialog-title">
+    <dialog class="task-dialog" id="language-dialog" aria-labelledby="language-dialog-title" autofocus>
         <form id="language-form">
             <h2 id="language-dialog-title" data-i18n="language_dialog_title">Choose language</h2>
             <label>
