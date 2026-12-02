@@ -506,6 +506,24 @@ body.dialog-open {
   background-color: var(--surface-hover-color);
 }
 
+.sort-control {
+  position: relative;
+  flex: 0 0 44px;
+}
+
+.sort-btn[aria-expanded="true"] {
+  background-color: var(--surface-hover-color);
+}
+
+.sort-menu[hidden] {
+  display: none;
+}
+
+.sort-menu button.active {
+  color: var(--accent-foreground-color);
+  font-weight: 600;
+}
+
 /* กล่องที่ 4: แถบปุ่มหมวดหมู่ */
 .category-tags {
   display: flex;
@@ -1557,13 +1575,17 @@ body.dialog-open {
   display: grid;
   min-width: 180px;
   overflow: hidden;
-  border-radius: 24px;
+  border-radius: 16px;
   background: var(--surface-raised-color);
   box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
 }
 
 [data-theme="dark"] .task-menu-items {
   background: #111111;
+}
+
+.sort-control .sort-menu {
+  top: calc(100% + 8px);
 }
 
 .task-menu-items button {
@@ -1629,6 +1651,18 @@ body.dialog-open {
 }
 
 @media screen and (max-width: 768px) {
+
+  .navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    transition: transform 220ms ease;
+  }
+
+  .navbar.navbar-hidden {
+    transform: translateY(-100%);
+    pointer-events: none;
+  }
 
   .logo-name {
     display: none;

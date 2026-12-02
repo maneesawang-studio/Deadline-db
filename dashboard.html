@@ -13,7 +13,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script src="theme.js?v=12"></script>
-    <link rel="stylesheet" href="style.css?v=18">
+    <link rel="stylesheet" href="style.css?v=21">
 </head>
 <body class="body">
     <nav class="navbar">
@@ -70,9 +70,19 @@
             <input id="task-search" type="search" placeholder="Search for a schedule" data-i18n-placeholder="search_tasks">
             </div>
             
-            <button class="sort-btn" id="sort-tasks" type="button" aria-label="Sort by deadline" data-i18n-aria-label="sort_by_deadline">
-                <span class="icon icon-arrow-down-wide-narrow" aria-hidden="true"></span>
-            </button>
+            <div class="sort-control">
+                <button class="sort-btn" id="sort-tasks" type="button" aria-label="Choose sorting order" aria-haspopup="true" aria-expanded="false" data-i18n-aria-label="sort_options">
+                    <span class="icon icon-arrow-down-wide-narrow" aria-hidden="true"></span>
+                </button>
+                <div class="sort-menu task-menu-items" id="sort-menu" role="group" aria-label="Sort options" data-i18n-aria-label="sort_options" hidden>
+                    <button class="active" type="button" data-sort="due-ascending" data-i18n="sort_deadline_earliest" aria-pressed="true">Deadline: soonest first</button>
+                    <button type="button" data-sort="due-descending" data-i18n="sort_deadline_latest" aria-pressed="false">Deadline: latest first</button>
+                    <button type="button" data-sort="follow-up-ascending" data-i18n="sort_follow_up_earliest" aria-pressed="false">Follow-up: soonest first</button>
+                    <button type="button" data-sort="follow-up-descending" data-i18n="sort_follow_up_latest" aria-pressed="false">Follow-up: latest first</button>
+                    <button type="button" data-sort="title-ascending" data-i18n="sort_title_az" aria-pressed="false">Title: A–Z</button>
+                    <button type="button" data-sort="title-descending" data-i18n="sort_title_za" aria-pressed="false">Title: Z–A</button>
+                </div>
+            </div>
         </div>
     </div>
     <!-- กล่องที่ 4: แถบปุ่มหมวดหมู่ -->
@@ -137,8 +147,9 @@
             </div>
         </form>
     </dialog>
-    <script src="i18n.js?v=12" defer></script>
-    <script src="script.js?v=13" defer></script>
+    <script src="i18n.js?v=15" defer></script>
+    <script src="script.js?v=15" defer></script>
+    <script src="navbar-scroll.js?v=1" defer></script>
     <script src="pwa.js?v=12" defer></script>
 </body>
 </html>

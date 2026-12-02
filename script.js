@@ -8,12 +8,14 @@ const taskSearch = document.querySelector("#task-search");
 const authEmail = document.querySelector("#auth-email");
 const authOpen = document.querySelector("#auth-open");
 const guestNotice = document.querySelector("#guest-notice");
+const sortButton = document.querySelector("#sort-tasks");
+const sortMenu = document.querySelector("#sort-menu");
 const i18n = window.DeadlineI18n;
 
 let tasks = [];
 let selectedStatus = "in_progress";
 let selectedCategory = "all";
-let sortAscending = true;
+let sortMode = "due-ascending";
 let currentUser = null;
 let feedbackTimer;
 
@@ -364,11 +366,20 @@ function visibleTasks() {
         .includes(query),
     )
     .sort((a, b) => {
-      if (!a.dueDate) return b.dueDate ? 1 : 0;
-      if (!b.dueDate) return -1;
-      return sortAscending
-        ? a.dueDate.localeCompare(b.dueDate)
-        : b.dueDate.localeCompare(a.dueDate);
+      if (sortMode.startsWith("due-") || sortMode.startsWith("follow-up-")) {
+        const dateField = sortMode.startsWith("due-") ? "dueDate" : "followUpDate";
+        const dateA = a[dateField];
+        const dateB = b[dateField];
+        if (!dateA) return dateB ? 1 : 0;
+        if (!dateB) return -1;
+        const order = dateA.localeCompare(dateB);
+        return sortMode.endsWith("ascending") ? order : -order;
+      }
+
+      const order = a.title.localeCompare(b.title, i18n.getLocale(), {
+        sensitivity: "base",
+      });
+      return sortMode === "title-ascending" ? order : -order;
     });
 }
 
@@ -522,8 +533,25 @@ document.querySelector(".category-tags").addEventListener("click", (event) => {
 });
 
 taskSearch.addEventListener("input", renderTasks);
-document.querySelector("#sort-tasks").addEventListener("click", () => {
-  sortAscending = !sortAscending;
+sortButton.addEventListener("click", () => {
+  const isExpanded = sortButton.getAttribute("aria-expanded") === "true";
+  sortButton.setAttribute("aria-expanded", String(!isExpanded));
+  sortMenu.hidden = isExpanded;
+  if (!isExpanded) sortMenu.querySelector("button").focus();
+});
+
+sortMenu.addEventListener("click", (event) => {
+  const button = event.target.closest("[data-sort]");
+  if (!button) return;
+  sortMode = button.dataset.sort;
+  sortMenu.querySelectorAll("[data-sort]").forEach((option) => {
+    const isSelected = option === button;
+    option.classList.toggle("active", isSelected);
+    option.setAttribute("aria-pressed", String(isSelected));
+  });
+  sortMenu.hidden = true;
+  sortButton.setAttribute("aria-expanded", "false");
+  sortButton.focus();
   renderTasks();
 });
 
@@ -532,6 +560,18 @@ document.addEventListener("click", (event) => {
   document.querySelectorAll(".task-menu[open]").forEach((menu) => {
     if (menu !== clickedMenu) menu.removeAttribute("open");
   });
+
+  if (!event.target.closest(".sort-control")) {
+    sortMenu.hidden = true;
+    sortButton.setAttribute("aria-expanded", "false");
+  }
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key !== "Escape" || sortMenu.hidden) return;
+  sortMenu.hidden = true;
+  sortButton.setAttribute("aria-expanded", "false");
+  sortButton.focus();
 });
 
 taskList.addEventListener("click", async (event) => {
