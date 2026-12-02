@@ -5,8 +5,8 @@ Deadline Dashboard เป็นเว็บบันทึกงานที่�
 
 โครงสร้างสำคัญ:
 
-- `index.html` — หน้าเข้าสู่ระบบ เข้าผ่าน URL `/login`
-- `dashboard.html` — หน้า Dashboard; URL `/` จะ redirect มาที่หน้านี้ในโหมด Preview
+- `index.html` — หน้าแรกและหน้าเข้าสู่ระบบ
+- `dashboard.html` — หน้า Dashboard สำหรับดูงานและโหมด Preview
 - `script.js` — การทำงานของหน้าเว็บและเรียก API
 - `style.css` — การตกแต่งหน้าเว็บ
 - `functions/api/tasks.js` และ `functions/api/tasks/[id].js` — API งาน

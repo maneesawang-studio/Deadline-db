@@ -714,7 +714,7 @@ async function loadSession() {
 }
 
 authOpen.addEventListener("click", () => {
-  window.location.href = "/login";
+  window.location.href = "/";
 });
 
 loadSession();
