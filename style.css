@@ -607,8 +607,8 @@ body.dialog-open {
 }
 
 .days-badge.completed {
-  background-color: var(--days-normal-bg);
-  color: var(--days-normal-text);
+  background-color: var(--color-green);
+  color: #fff;
 }
 
 .days-complete-icon {
@@ -684,6 +684,11 @@ body.dialog-open {
 .task-tag-stack.normal .task-tag {
   background-color: var(--days-normal-bg);
   color: var(--days-normal-text);
+}
+
+.task-tag-stack.completed .task-tag {
+  background-color: var(--color-green);
+  color: #fff;
 }
 
 .task-title {

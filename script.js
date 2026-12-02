@@ -244,6 +244,7 @@ function renderTask(task) {
   header.className = "task-header";
   const tagStack = document.createElement("div");
   tagStack.className = "task-tag-stack";
+  if (isFinished) tagStack.classList.add("completed");
   const badgeState = ["urgent", "warning", "normal"].find((state) =>
     badge.classList.contains(state),
   );
