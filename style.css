@@ -179,7 +179,7 @@ body.dialog-open {
 }
 
 .icon-circle-help {
-  --icon-url: url("assets/icons/circle-help.svg");
+  --icon-url: url("assets/icons/circle-alert.svg");
 }
 
 .icon-message-square {

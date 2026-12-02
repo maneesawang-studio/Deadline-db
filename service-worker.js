@@ -1,4 +1,4 @@
-const CACHE_NAME = "deadline-shell-v18";
+const CACHE_NAME = "deadline-shell-v19";
 const APP_SHELL = [
   "/",
   "/dashboard",
@@ -33,6 +33,7 @@ const APP_SHELL = [
   "/assets/icons/chevron-right.svg",
   "/assets/icons/download.svg",
   "/assets/icons/circle-help.svg",
+  "/assets/icons/circle-alert.svg",
   "/assets/icons/message-square.svg",
   "/assets/icons/shield-check.svg",
   "/assets/icons/menu.svg",
