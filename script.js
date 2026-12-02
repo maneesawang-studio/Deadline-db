@@ -27,15 +27,19 @@ const categoryTranslationKeys = {
   Finance: "category_finance",
 };
 
+function formatDateInputValue(date) {
+  return [
+    date.getFullYear(),
+    String(date.getMonth() + 1).padStart(2, "0"),
+    String(date.getDate()).padStart(2, "0"),
+  ].join("-");
+}
+
 function createPreviewTasks() {
   const dateAfterDays = (days) => {
     const date = new Date();
     date.setDate(date.getDate() + days);
-    return [
-      date.getFullYear(),
-      String(date.getMonth() + 1).padStart(2, "0"),
-      String(date.getDate()).padStart(2, "0"),
-    ].join("-");
+    return formatDateInputValue(date);
   };
 
   return [
@@ -322,7 +326,8 @@ function renderTask(task) {
     progress.className = "task-progress";
     const heading = document.createElement("h5");
     heading.className = "task-progress-title";
-    heading.textContent = i18n.t("sub_progress");
+    const completedSubtasks = task.subtasks.filter((subtask) => subtask.completed).length;
+    heading.textContent = `${i18n.t("sub_progress")} ${completedSubtasks}/${task.subtasks.length}`;
     const subtaskList = document.createElement("div");
     subtaskList.className = "task-progress-list";
     for (const subtask of task.subtasks) {
@@ -424,13 +429,33 @@ function openTaskDialog(task) {
   document.querySelector("#task-title-input").value = task?.title ?? "";
   document.querySelector("#task-description-input").value = task?.description ?? "";
   document.querySelector("#task-category-input").value = task?.category ?? "Personal";
-  document.querySelector("#task-due-date-input").value = task?.dueDate ?? "";
+  document.querySelector("#task-due-date-input").value = task
+    ? task.dueDate ?? ""
+    : formatDateInputValue(new Date());
   document.querySelector("#task-follow-up-input").value = task?.followUpDate ?? "";
   document.querySelector("#task-subtasks-input").value =
     task?.subtasks.map((subtask) => subtask.title).join("\n") ?? "";
   document.body.classList.add("dialog-open");
   taskDialog.showModal();
+  resizeTaskTextareas();
 }
+
+function resizeTaskTextareas() {
+  if (!taskDialog.open) return;
+
+  document.querySelectorAll("#task-description-input, #task-subtasks-input").forEach((textarea) => {
+    textarea.style.height = "auto";
+    const styles = window.getComputedStyle(textarea);
+    const bordersHeight =
+      Number.parseFloat(styles.borderTopWidth) + Number.parseFloat(styles.borderBottomWidth);
+    textarea.style.height = `${textarea.scrollHeight + bordersHeight}px`;
+  });
+}
+
+document.querySelectorAll("#task-description-input, #task-subtasks-input").forEach((textarea) => {
+  textarea.addEventListener("input", resizeTaskTextareas);
+});
+window.addEventListener("resize", resizeTaskTextareas);
 
 document.querySelector("#add-task").addEventListener("click", () => openTaskDialog());
 document.querySelector("#close-task-dialog").addEventListener("click", () => taskDialog.close());
