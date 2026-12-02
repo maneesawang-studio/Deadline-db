@@ -511,6 +511,22 @@ body.dialog-open {
   flex: 0 0 44px;
 }
 
+.sort-btn {
+  position: relative;
+}
+
+.sort-control.has-active-sort .sort-btn::after {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--surface-color);
+  border-radius: 50%;
+  background-color: var(--accent-surface-color);
+  content: "";
+}
+
 .sort-btn[aria-expanded="true"] {
   background-color: var(--surface-hover-color);
 }

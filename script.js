@@ -10,6 +10,7 @@ const authOpen = document.querySelector("#auth-open");
 const guestNotice = document.querySelector("#guest-notice");
 const sortButton = document.querySelector("#sort-tasks");
 const sortMenu = document.querySelector("#sort-menu");
+const sortControl = sortButton.closest(".sort-control");
 const i18n = window.DeadlineI18n;
 
 let tasks = [];
@@ -79,6 +80,16 @@ function createPreviewTasks() {
         { id: "preview-budget-subtask-2", title: i18n.t("preview_subtask_draft"), completed: false },
         { id: "preview-budget-subtask-3", title: i18n.t("preview_subtask_review"), completed: false },
       ],
+    },
+    {
+      id: "preview-task-completed",
+      title: i18n.t("preview_completed_task"),
+      description: i18n.t("preview_completed_task_description"),
+      category: "Study",
+      dueDate: dateAfterDays(-1),
+      followUpDate: null,
+      status: "completed",
+      subtasks: [],
     },
   ];
 }
@@ -532,6 +543,10 @@ document.querySelector(".category-tags").addEventListener("click", (event) => {
   renderTasks();
 });
 
+function updateSortStatus() {
+  sortControl.classList.toggle("has-active-sort", sortMode !== "due-ascending");
+}
+
 taskSearch.addEventListener("input", renderTasks);
 sortButton.addEventListener("click", () => {
   const isExpanded = sortButton.getAttribute("aria-expanded") === "true";
@@ -549,6 +564,7 @@ sortMenu.addEventListener("click", (event) => {
     option.classList.toggle("active", isSelected);
     option.setAttribute("aria-pressed", String(isSelected));
   });
+  updateSortStatus();
   sortMenu.hidden = true;
   sortButton.setAttribute("aria-expanded", "false");
   sortButton.focus();
@@ -704,6 +720,7 @@ authOpen.addEventListener("click", () => {
 loadSession();
 
 window.addEventListener("app-language-change", () => {
+  updateSortStatus();
   document.querySelector("#task-dialog-title").textContent = document.querySelector("#task-id").value
     ? i18n.t("task_edit")
     : i18n.t("task_add");
