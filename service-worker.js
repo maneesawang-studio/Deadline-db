@@ -1,4 +1,4 @@
-const CACHE_NAME = "deadline-shell-v15";
+const CACHE_NAME = "deadline-shell-v16";
 const APP_SHELL = [
   "/",
   "/index.html",
@@ -73,7 +73,11 @@ self.addEventListener("fetch", (event) => {
   // 1. สำหรับการเปิดหน้าเว็บ (HTML) วิ่งไปดึงจากเน็ตก่อน ถ้าไม่มีเน็ตค่อยดึงจาก Cache
   if (request.mode === "navigate") {
     event.respondWith(
-      fetch(request)
+      fetch(request.url, {
+        credentials: "same-origin",
+        headers: request.headers,
+        redirect: "follow",
+      })
         .then((response) => {
           if (!response.ok) {
             throw new Error(`Navigation request failed: ${response.status}`);
