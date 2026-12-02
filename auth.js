@@ -23,11 +23,22 @@ async function request(path, options) {
 }
 
 async function redirectIfLoggedIn() {
+  let isLoggedIn = false;
   try {
-    await request("/api/auth/me");
-    window.location.replace("/dashboard.html");
+    const response = await fetch("/api/auth/me");
+    if (response.ok) {
+      isLoggedIn = true;
+      window.location.replace("/dashboard.html");
+      return;
+    }
+
+    if (response.status !== 401) {
+      feedback.textContent = i18n.t("request_failed", { status: response.status });
+    }
   } catch {
-    // Stay on sign-in/sign-up page.
+    feedback.textContent = i18n.t("auth_failed");
+  } finally {
+    if (!isLoggedIn) document.body.classList.remove("auth-checking");
   }
 }
 
