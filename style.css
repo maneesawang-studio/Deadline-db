@@ -656,10 +656,6 @@ body.dialog-open {
   color: var(--days-normal-text);
 }
 
-.days-badge.normal .days-text {
-  color: #ffffff;
-}
-
 .days-badge.completed {
   background-color: var(--days-completed-bg);
   color: var(--days-completed-text);
@@ -738,14 +734,6 @@ body.dialog-open {
 
 .task-tag-stack.normal .task-tag {
   background-color: var(--days-normal-bg);
-  color: #ffffff;
-}
-
-.task-tag-stack.normal .task-date-tag {
-  color: #ffffff;
-}
-
-.task-tag-stack.normal .task-date-tag .icon {
   color: var(--days-normal-text);
 }
 
