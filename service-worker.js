@@ -116,29 +116,7 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // 1. สำหรับการเปิดหน้าเว็บ (HTML) วิ่งไปดึงจากเน็ตก่อน ถ้าไม่มีเน็ตค่อยดึงจาก Cache
-  if (request.mode === "navigate") {
-    event.respondWith(
-      fetch(request.url, {
-        credentials: "same-origin",
-        headers: request.headers,
-        redirect: "follow",
-      })
-        .then((response) => {
-          if (!response.ok) {
-            throw new Error(`Navigation request failed: ${response.status}`);
-          }
-
-          const responseCopy = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(request, responseCopy));
-          return response;
-        })
-        .catch(() => caches.match(request).then((cached) => cached || caches.match("/")))
-    );
-    return;
-  }
-
-  // 2. สำหรับไฟล์ CSS, JS และรูปภาพ: วิ่งไปดึงไฟล์ใหม่ล่าสุดจาก Cloudflare ก่อนเสมอ
+  // สำหรับไฟล์ CSS, JS และรูปภาพ: วิ่งไปดึงไฟล์ใหม่ล่าสุดจาก Cloudflare ก่อนเสมอ
   event.respondWith(
     fetch(request)
       .then((response) => {
