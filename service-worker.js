@@ -1,17 +1,9 @@
-const CACHE_NAME = "deadline-shell-v22";
+const CACHE_NAME = "deadline-shell-v24";
 const CANONICAL_HOST = "deadline-db.pages.dev";
 const hostname = self.location.hostname;
 const isAliasOrigin = hostname.endsWith(".deadline-db.pages.dev");
 
 const APP_SHELL = [
-  "/",
-  "/dashboard",
-  "/settings",
-  "/install-app",
-  "/about",
-  "/contact",
-  "/faq",
-  "/privacy",
   "/style.css",
   "/auth.js",
   "/script.js",
@@ -112,7 +104,12 @@ self.addEventListener("fetch", (event) => {
 
   const url = new URL(request.url);
 
-  if (request.method !== "GET" || url.origin !== self.location.origin || url.pathname.startsWith("/api/")) {
+  if (
+    request.method !== "GET" ||
+    request.mode === "navigate" ||
+    url.origin !== self.location.origin ||
+    url.pathname.startsWith("/api/")
+  ) {
     return;
   }
 
