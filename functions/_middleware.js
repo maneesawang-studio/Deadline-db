@@ -1,12 +1,10 @@
-const CANONICAL_HOST = "dead2line.com";
+const CANONICAL_HOST = "deadline-db.pages.dev";
 
 export async function onRequest({ request, next }) {
   const url = new URL(request.url);
-  const isPagesDomain =
-    url.hostname === "deadline-db.pages.dev" ||
-    url.hostname.endsWith(".deadline-db.pages.dev");
+  const isDeploymentDomain = url.hostname.endsWith(".deadline-db.pages.dev");
 
-  if (url.hostname !== "www.dead2line.com" && !isPagesDomain) {
+  if (!isDeploymentDomain) {
     return next();
   }
 

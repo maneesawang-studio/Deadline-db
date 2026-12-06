@@ -1,10 +1,7 @@
 const CACHE_NAME = "deadline-shell-v21";
-const CANONICAL_HOST = "dead2line.com";
+const CANONICAL_HOST = "deadline-db.pages.dev";
 const hostname = self.location.hostname;
-const isAliasOrigin =
-  hostname === "www.dead2line.com" ||
-  hostname === "deadline-db.pages.dev" ||
-  hostname.endsWith(".deadline-db.pages.dev");
+const isAliasOrigin = hostname.endsWith(".deadline-db.pages.dev");
 
 const APP_SHELL = [
   "/",

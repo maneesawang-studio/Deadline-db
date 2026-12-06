@@ -138,10 +138,10 @@ git remote -v
 8. กลับไปที่ **Deployments** แล้วกด redeploy เวอร์ชันล่าสุด
 
 โปรเจกต์ Cloudflare Pages ใช้ชื่อ `deadline-db` โดเมน
-`www.dead2line.com` และ `deadline-db.pages.dev` จะเปลี่ยนเส้นทางไป
-`https://dead2line.com` เพื่อให้ทุกคนใช้โดเมนและ session เดียวกัน
-URL ที่มีรหัส deployment เช่น `https://<hash>.deadline-db.pages.dev`
-เป็น URL ของ deployment รอบนั้น และไม่ได้เปลี่ยนไปตาม production รอบใหม่
+ใช้ `https://deadline-db.pages.dev` เป็น URL หลัก เพื่อให้ทุกคนใช้โดเมนและ
+session เดียวกัน URL ที่มีรหัส deployment เช่น
+`https://<hash>.deadline-db.pages.dev` จะเปลี่ยนเส้นทางมายัง URL หลัก
+และไม่ได้เปลี่ยนไปตาม production รอบใหม่
 
 เปิด URL ด้วยโปรโตคอล HTTPS จากนั้นหน้าเว็บควรโหลดงานจาก `/api/tasks`
 
@@ -169,7 +169,7 @@ API สำหรับดูงานทั้งหมดอยู่ที่ 
 ## SEO การแชร์ และการติดตั้งแอป
 
 - หน้าแรกกำหนด title และ description สำหรับการค้นหา พร้อมภาพแชร์ขนาด 1200×630 ที่ `assets/deadline-share.png`
-- ใช้โดเมนโครงการที่เชื่อมกับ Cloudflare Pages (`dead2line.com`) เป็น URL หลักของภาพ `og:image` และ `twitter:image` ใน `index.html`
+- ใช้ `deadline-db.pages.dev` เป็นโดเมนหลักของภาพ `og:image` และ `twitter:image` ใน `index.html`
 - ติดตั้ง Deadline ได้จาก **Settings > Install app** เมื่อเปิดเว็บผ่าน HTTPS; หากเบราว์เซอร์ไม่แสดงหน้าต่างติดตั้ง ให้เลือก **Install app** หรือ **Add to Home Screen** จากเมนูเบราว์เซอร์
 - `manifest.webmanifest` กำหนดชื่อและไอคอนแอป ส่วน `service-worker.js` เตรียมไฟล์หน้าเว็บสำหรับเปิดแบบออฟไลน์
 - ไอคอนส่วนติดต่อผู้ใช้ใช้ไฟล์จาก [Lucide v1.85.0](https://lucide.dev/icons) ใน `assets/icons/`; เก็บไว้ในโปรเจกต์เพื่อให้ทำงานแบบออฟไลน์ และดูเงื่อนไขการใช้งานได้ที่ `assets/icons/LICENSE.txt`
