@@ -11,7 +11,7 @@
 
   function applyTheme(theme) {
     document.documentElement.dataset.theme = theme;
-    if (themeColor) themeColor.content = theme === "dark" ? "#080808" : "#f2f2f6";
+    if (themeColor) themeColor.content = theme === "dark" ? "#000000" : "#ffffff";
     updateLogoImages(theme);
   }
 

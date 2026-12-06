@@ -227,6 +227,7 @@ function renderTask(task) {
 
   const remaining = daysUntil(task.dueDate);
   const isFinished = task.status === "completed";
+  if (isFinished) item.classList.add("completed");
   const badge = document.createElement("div");
   badge.className = "days-badge";
   if (isFinished) {

@@ -4,13 +4,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#ffffff">
     <title>404 - ไม่พบหน้านี้ | Deadline</title>
+    <link rel="stylesheet" href="style.css?v=32">
+    <script src="theme.js?v=13"></script>
     <style>
         :root {
+            font-family: Inter, "Noto Sans Thai", sans-serif;
+            background: var(--white);
+            color: var(--black);
+        }
+
+        :root[data-theme="light"] {
             color-scheme: light;
-            font-family: system-ui, sans-serif;
-            background: #f5f6f7;
-            color: #202124;
+        }
+
+        :root[data-theme="dark"] {
+            color-scheme: dark;
         }
 
         body {
@@ -23,20 +33,25 @@
         }
 
         main {
-            max-width: 440px;
+            width: min(520px, 100%);
             padding: 40px;
-            border-radius: 16px;
-            background: #fff;
+            border: 1px solid var(--border-color);
+            border-radius: 28px;
+            background: var(--surface-subtle-color);
             text-align: center;
-            box-shadow: 0 8px 32px rgb(0 0 0 / 8%);
+            box-shadow: 0 12px 36px rgb(0 0 0 / 8%);
         }
 
         h1 {
-            margin: 0;
+            margin: 0 0 12px;
             font-size: 4rem;
+            font-weight: 600;
+            letter-spacing: -.05em;
         }
 
         p {
+            margin: 0;
+            color: var(--text-subheader-color);
             line-height: 1.6;
         }
 
@@ -44,10 +59,21 @@
             display: inline-block;
             margin-top: 12px;
             padding: 12px 20px;
-            border-radius: 8px;
-            background: #202124;
-            color: #fff;
+            border-radius: 24px;
+            background: var(--black);
+            color: var(--white);
             text-decoration: none;
+        }
+
+        a:hover {
+            opacity: .85;
+        }
+
+        @media (max-width: 480px) {
+            main {
+                padding: 28px 20px;
+                border-radius: 24px;
+            }
         }
     </style>
 </head>

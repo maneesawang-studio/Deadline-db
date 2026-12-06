@@ -26,8 +26,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <script src="theme.js?v=12"></script>
-    <link rel="stylesheet" href="style.css?v=14">
+    <script src="theme.js?v=13"></script>
+    <link rel="stylesheet" href="style.css?v=32">
 </head>
 <body class="auth-page auth-checking">
     <nav class="navbar">
@@ -45,17 +45,27 @@
             </ul>
         </div>
     </nav>
+    <header class="settings-header auth-heading">
+        <a class="settings-back" href="/dashboard" aria-label="Back" data-i18n-aria-label="back">
+            <span class="icon icon-chevron-left" aria-hidden="true"></span>
+        </a>
+        <h1 data-i18n="account">Account</h1>
+    </header>
     <div class="auth-session-check" aria-live="polite">
         <span class="auth-session-spinner" aria-hidden="true"></span>
         <span data-i18n="auth_checking_session">Checking your session…</span>
     </div>
-    <main class="auth-card" aria-live="polite">
+    <main class="auth-card" aria-live="polite" aria-labelledby="auth-page-title">
+        <div class="auth-brand" data-i18n="brand">Deadline</div>
+        <div class="auth-intro">
+            <h2 id="auth-page-title" data-i18n="auth_sign_in">Sign in</h2>
+            <p data-i18n="auth_description">Plan tasks, break work into subtasks, and keep track of upcoming deadlines with Deadline.</p>
+        </div>
         <div class="auth-tabs" role="tablist">
             <button class="auth-tab active" type="button" data-auth-mode="login" data-i18n="auth_sign_in">Sign in</button>
             <button class="auth-tab" type="button" data-auth-mode="register" data-i18n="auth_sign_up">Sign up</button>
         </div>
         <form id="auth-page-form">
-            <h1 id="auth-page-title" data-i18n="auth_sign_in">Sign in</h1>
             <label>
                 <span data-i18n="auth_email">Email</span>
                 <input id="auth-page-email" type="email" autocomplete="email" required>

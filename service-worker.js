@@ -1,4 +1,4 @@
-const CACHE_NAME = "deadline-shell-v24";
+const CACHE_NAME = "deadline-shell-v25";
 const CANONICAL_HOST = "deadline-db.pages.dev";
 const hostname = self.location.hostname;
 const isAliasOrigin = hostname.endsWith(".deadline-db.pages.dev");

@@ -12,8 +12,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <script src="theme.js?v=12"></script>
-    <link rel="stylesheet" href="style.css?v=31">
+    <script src="theme.js?v=13"></script>
+    <link rel="stylesheet" href="style.css?v=32">
 </head>
 <body class="body">
     <nav class="navbar">
@@ -37,65 +37,62 @@
         <span data-i18n="guest_notice">Preview mode — changes are temporary. Sign in or sign up to save your tasks.</span>
     </p>
     <main class="container">
-    <!-- กล่องที่ 2 -->
-    <div class="header-top">
-        <div class="dashboard-status">
-        <div class="dashboard-status-item">
-            <h3 data-i18n="in_progress">In progress</h3>
-            <p id="status-in-progress">0</p>
-        </div>
-        <div class="dashboard-status-item">
-            <h3 data-i18n="due_in_three_days">(≤ 3 days)</h3>
-            <p id="status-due-soon">0</p>
-        </div>
-        <div class="dashboard-status-item">
-            <h3 data-i18n="finished">Finish</h3>
-            <p id="status-finished">0</p>
-        </div>
-        </div>
-        <button class="btn-add" id="add-task" type="button" data-i18n="add_task">+ Add</button>
-    </div>
-    <!-- กล่องที่ 3: แถบสลับสถานะและช่องค้นหา -->
-    <div class="filter-bar">
-        <!-- ฝั่งซ้าย: ปุ่มสลับสถานะ -->
-        <div class="status-tabs">
-            <button class="tab-btn active" type="button" data-status="in_progress" data-i18n="in_progress">In progress</button>
-            <button class="tab-btn" type="button" data-status="completed" data-i18n="finished">Finish</button>
-        </div>
-
-        <!-- ฝั่งขวา: ช่องค้นหา + ปุ่มเรียงลำดับ -->
-        <div class="search-group">
-            <div class="search-box">
-            <span class="icon icon-search" aria-hidden="true"></span>
-            <input id="task-search" type="search" placeholder="Search for a schedule" data-i18n-placeholder="search_tasks">
-            </div>
-            
-            <div class="sort-control">
-                <button class="sort-btn" id="sort-tasks" type="button" aria-label="Choose sorting order" aria-haspopup="true" aria-expanded="false" data-i18n-aria-label="sort_options">
-                    <span class="icon icon-arrow-down-wide-narrow" aria-hidden="true"></span>
-                </button>
-                <div class="sort-menu task-menu-items" id="sort-menu" role="group" aria-label="Sort options" data-i18n-aria-label="sort_options" hidden>
-                    <button class="active" type="button" data-sort="due-ascending" data-i18n="sort_deadline_earliest" aria-pressed="true">Deadline: soonest first</button>
-                    <button type="button" data-sort="due-descending" data-i18n="sort_deadline_latest" aria-pressed="false">Deadline: latest first</button>
-                    <button type="button" data-sort="follow-up-ascending" data-i18n="sort_follow_up_earliest" aria-pressed="false">Follow-up: soonest first</button>
-                    <button type="button" data-sort="follow-up-descending" data-i18n="sort_follow_up_latest" aria-pressed="false">Follow-up: latest first</button>
-                    <button type="button" data-sort="title-ascending" data-i18n="sort_title_az" aria-pressed="false">Title: A–Z</button>
-                    <button type="button" data-sort="title-descending" data-i18n="sort_title_za" aria-pressed="false">Title: Z–A</button>
+        <section class="dashboard-summary" aria-label="Task summary">
+            <div class="dashboard-status">
+                <div class="dashboard-status-item">
+                    <h3 data-i18n="in_progress">In progress</h3>
+                    <p id="status-in-progress">0</p>
+                </div>
+                <div class="dashboard-status-item">
+                    <h3 data-i18n="due_in_three_days">(≤ 3 days)</h3>
+                    <p id="status-due-soon">0</p>
+                </div>
+                <div class="dashboard-status-item">
+                    <h3 data-i18n="finished">Finish</h3>
+                    <p id="status-finished">0</p>
                 </div>
             </div>
-        </div>
-    </div>
-    <!-- กล่องที่ 4: แถบปุ่มหมวดหมู่ -->
-        <div class="category-tags">
-        <button class="tag-btn active" type="button" data-category="all" data-i18n="category_all">All</button>
-        <button class="tag-btn" type="button" data-category="due-soon" data-i18n="category_due_soon">≤ 3 days</button>
-        <button class="tag-btn" type="button" data-category="Jobs" data-i18n="category_jobs">Jobs</button>
-        <button class="tag-btn" type="button" data-category="Study" data-i18n="category_study">Study</button>
-        <button class="tag-btn" type="button" data-category="Finance" data-i18n="category_finance">Finance</button>
-    </div>
-    <!-- กล่องที่ 5: รายการงานทั้งหมด -->
-    <div class="task-list" id="task-list" aria-live="polite"></div>
-    <p class="task-feedback" id="task-feedback" role="status" aria-atomic="true" hidden></p>
+        </section>
+        <section class="toolbar" aria-label="Task controls">
+            <div class="primary-row">
+                <div class="status-tabs">
+                    <button class="tab-btn active" type="button" data-status="in_progress" data-i18n="in_progress">In progress</button>
+                    <button class="tab-btn" type="button" data-status="completed" data-i18n="finished">Finish</button>
+                </div>
+                <button class="btn-add" id="add-task" type="button" aria-label="+ Add" data-i18n="add_task" data-i18n-aria-label="add_task">+ Add</button>
+            </div>
+
+            <div class="secondary-row">
+                <div class="search-group">
+                    <label class="search-box">
+                        <span class="icon icon-search" aria-hidden="true"></span>
+                        <input id="task-search" type="search" aria-label="Search for a schedule" data-i18n-aria-label="search_tasks" placeholder="Search for a schedule" data-i18n-placeholder="search_tasks">
+                    </label>
+                    <div class="sort-control">
+                        <button class="sort-btn" id="sort-tasks" type="button" aria-label="Choose sorting order" aria-haspopup="true" aria-expanded="false" data-i18n-aria-label="sort_options">
+                            <span class="icon icon-arrow-down-wide-narrow" aria-hidden="true"></span>
+                        </button>
+                        <div class="sort-menu task-menu-items" id="sort-menu" role="group" aria-label="Sort options" data-i18n-aria-label="sort_options" hidden>
+                            <button class="active" type="button" data-sort="due-ascending" data-i18n="sort_deadline_earliest" aria-pressed="true">Deadline: soonest first</button>
+                            <button type="button" data-sort="due-descending" data-i18n="sort_deadline_latest" aria-pressed="false">Deadline: latest first</button>
+                            <button type="button" data-sort="follow-up-ascending" data-i18n="sort_follow_up_earliest" aria-pressed="false">Follow-up: soonest first</button>
+                            <button type="button" data-sort="follow-up-descending" data-i18n="sort_follow_up_latest" aria-pressed="false">Follow-up: latest first</button>
+                            <button type="button" data-sort="title-ascending" data-i18n="sort_title_az" aria-pressed="false">Title: A–Z</button>
+                            <button type="button" data-sort="title-descending" data-i18n="sort_title_za" aria-pressed="false">Title: Z–A</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="category-tags" role="group" aria-label="Task categories">
+                    <button class="tag-btn active" type="button" data-category="all" data-i18n="category_all">All</button>
+                    <button class="tag-btn" type="button" data-category="due-soon" data-i18n="category_due_soon">≤ 3 days</button>
+                    <button class="tag-btn" type="button" data-category="Jobs" data-i18n="category_jobs">Jobs</button>
+                    <button class="tag-btn" type="button" data-category="Study" data-i18n="category_study">Study</button>
+                    <button class="tag-btn" type="button" data-category="Finance" data-i18n="category_finance">Finance</button>
+                </div>
+            </div>
+        </section>
+        <div class="task-list" id="task-list" aria-live="polite"></div>
+        <p class="task-feedback" id="task-feedback" role="status" aria-atomic="true" hidden></p>
     </main>
 
     <dialog class="task-dialog" id="task-dialog">
